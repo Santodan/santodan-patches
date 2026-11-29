@@ -147,6 +147,9 @@ that document. `verifyNuvio111LocalHomeRuntime` checks the coalesced local worke
 and native adapter. Keep bulk Home work paused during playback, allow the local
 projection to advance the affected show, and never add a provider refresh per
 position write. Preserve the cache-free resume clone and final native authority.
+A completion on another device must supersede this device's older partial
+progress, also at startup: keep the episode watched-time checks in retention and
+local-journal reconciliation (see "Completion on another device" in that document).
 
 ## NuvioTV official 1.1.0 (preceding target)
 

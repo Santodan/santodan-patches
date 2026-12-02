@@ -1285,6 +1285,33 @@
       "options": []
     },
     {
+      "name": "Simple Weight Tracker - Import weights from JSON",
+      "description": "Adds an Import weights button to the Records screen that reads a weights JSON ({\"weights\":[{\"date\":<epoch ms>,\"weight\":<kg>}]}) and inserts the records into Simple Weight Tracker, skipping timestamps that already exist. Verified bytecode target: Simple Weight Tracker 4.0.0.",
+      "default": false,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.gmail.makasewicz.maciej",
+          "name": "Simple Weight Tracker",
+          "description": null,
+          "apkFileType": "XAPK",
+          "formFactor": "MOBILE",
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": "4.0.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Simple Weight Tracker - Unlock premium",
       "description": "Unlock Simple Weight Tracker premium features locally and remove the purchase prompts by forcing the native entitlement gates to report an active subscription. Verified bytecode target: Simple Weight Tracker 4.0.0. Native billing and cache paths are left intact.",
       "default": false,

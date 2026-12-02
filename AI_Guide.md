@@ -91,6 +91,21 @@ verified against the real input by applying the bundle and re-reading the patche
 DEX (both gates matched uniquely and return true, `h()` unchanged, already-patched
 re-apply fails safe). Device behavior remains unverified.
 
+The **Simple Weight Tracker - Import weights from JSON** patch (see
+[WeightTrackerImport.md](docs/WeightTrackerImport.md)) adds the import the app
+otherwise lacks. It merges the `swt-weight-import` extension and injects
+`invoke-static {this}, WeightTrackerImport.attach(Activity)` at the entry of
+`RecordsActivity.onCreate`; `attach` overlays an **Import weights** button and a SAF
+picker. It reads the interchange JSON `{"weights":[{"date":<epoch ms>,"weight":<kg>}]}`
+(the same format the Pillo importer consumes) and writes native `Weight` records
+through the app's own Realm facade `Lio/realm/f;` by reflection, reusing the exact
+descriptors from the native save-weight handler `Le1/D;->e` (`q0`/`i`/`j0`/`e`/`a`,
+and `K0`+`e(String,Long)`+`b` for the exact-timestamp duplicate check), in one
+main-thread transaction. The patch validates every descriptor before injecting, is
+pinned to 4.0.0/XAPK, and fails safe if already installed. Built and statically
+verified (compile, descriptor validation, bundle apply, merged classes, injected
+hook, signed APK); the button/picker/Realm-write paths still need device testing.
+
 ## NuvioTV badge labels
 
 Read [NuvioLabelCustomization.md](docs/NuvioLabelCustomization.md). The optional

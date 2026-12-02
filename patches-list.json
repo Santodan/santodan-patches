@@ -1285,6 +1285,33 @@
       "options": []
     },
     {
+      "name": "Simple Weight Tracker - Unlock premium",
+      "description": "Unlock Simple Weight Tracker premium features locally and remove the purchase prompts by forcing the native entitlement gates to report an active subscription. Verified bytecode target: Simple Weight Tracker 4.0.0. Native billing and cache paths are left intact.",
+      "default": false,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.gmail.makasewicz.maciej",
+          "name": "Simple Weight Tracker",
+          "description": null,
+          "apkFileType": "XAPK",
+          "formFactor": "MOBILE",
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": "4.0.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "TFD Companion - NGSM validation diagnostics - Troubleshooting purpose",
       "description": "Logs NGSM token-result codes and failed validation values under TFD-NGSM. Does not log tokens or change authentication results.",
       "default": false,

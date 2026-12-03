@@ -660,8 +660,11 @@ tasks {
         maxHeapSize = "4g"
         args(file("../../Skills/inspection-evidence/.inspect-pillo-620/xyz.rtrvr.pillo.apk").absolutePath,
             file("${layout.buildDirectory.get()}/libs/patches-${project.version}.mpp").absolutePath,
-            file("${layout.buildDirectory.get()}/verification/pillo-summary-bundle").absolutePath,
-            file("../../Apps/Pillo/Pillo-0.6.20-patches-1.46.0.apk").absolutePath)
+            file("${layout.buildDirectory.get()}/verification/pillo-summary-bundle").absolutePath)
+        // Optional local merged APK supplying resources for the emulator rebuild; without it the
+        // verifier reuses the original APK's resources.
+        val merged = file("../../Apps/Pillo/Pillo-0.6.20-patches-1.46.0.apk")
+        if (merged.isFile) args(merged.absolutePath)
     }
     register<JavaExec>("verifyPilloLocalArchive") {
         dependsOn("testClasses")

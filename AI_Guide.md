@@ -693,7 +693,33 @@ in `verifyPillo627Bundle` cover repeated billing results and mutation scope.
 See the notification-reset evidence in `docs/Pillo627.md`; device confirmation
 of this fix is pending.
 
-All six Pillo patches support `xyz.rtrvr.pillo` **0.6.27**, version code **472**.
+The **Pillo - Export weight history to JSON** patch (see
+[PilloWeightExport.md](docs/PilloWeightExport.md)) is the counterpart to the weight
+importer. It merges the `pillo-weight-export` extension (package
+`software.santodan.extension.weightexport`, named off the `pillo` prefix so the
+import patch's installed-hook check does not reject it) and hooks the weight
+reading-list screen two ways: it injects `invoke-static {this},
+WeightExport627.attach(Activity)` at the start of
+`ViewTrackerReadingListActivity.onCreate` (to store the host and add the SAF picker
+fragment), and it redirects the native "Log weight" FAB call
+`Ls;->a(...)` in `ViewTrakcerReadingListScreenKt.ViewTrackerReadingListContent$lambda$4`
+to `WeightExport627.logButton`, which re-invokes that **same** component twice inside
+the app's `SpacedColumn` — an identical **Export** button above the original. Reusing
+the native component keeps the styling identical (including its baked-in "+" glyph,
+which is not a parameter); the modifier must stay non-null (the component forwards it to
+`bouncyClickable`), so the native FAB modifier is reused. The button is added only for
+the WEIGHT tracker (checked via `getVm().getLoggableTrackerType()`); other trackers and
+any error fall back to rendering the original button alone. It reads the selected
+profile's records by reflection through the importer's proven read path
+(`AppDatabaseManager` → repository → `findTrackedEventsByUserProfileIdAndTrackerType` →
+`firstOnIO`; per event `getRecordedAtEpochSec` and `getWeightRecord().getWeightLbs()`),
+asks kg/lb, converts epoch seconds/pounds accordingly, and writes
+`{"weights":[{"date":<epoch ms>,"weight":<kg|lb>}]}`. Device-verified: the Export button
+renders identical to Log weight, stacked above it without overlap or crash; the full
+export→file→SWT-import round trip still needs a device run (the SWT import side is
+device-confirmed).
+
+The Pillo patches support `xyz.rtrvr.pillo` **0.6.27**, version code **472**.
 The optional **Pillo - Premium and ad-free** replaces the external **Unlock
 Premium** patch whose old provider path/Job fingerprint fails on 0.6.27. Deselect
 that external patch when using this replacement. It changes the two native

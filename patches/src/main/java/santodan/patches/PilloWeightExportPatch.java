@@ -34,7 +34,6 @@ import kotlin.Unit;
 public final class PilloWeightExportPatch {
     public static final String NAME = "Pillo - Export weight history to JSON";
     static final String PACKAGE = "xyz.rtrvr.pillo";
-    static final String VERSION = "0.6.27";
     static final String EXTENSION = "Lsoftware/santodan/extension/weightexport/WeightExport627;";
     static final String ROOT = "Lxyz/rtrvr/pillo/";
     // The weight "menu" (reading list) screen that hosts the native "Log weight" button.
@@ -55,15 +54,14 @@ public final class PilloWeightExportPatch {
             "Adds an Export weights button to Pillo's Weight > Add record screen that saves the selected profile's "
                 + "weight history to a JSON file ({\"weights\":[{\"date\":<epoch ms>,\"weight\":<kg>}]}), the format the "
                 + "Simple Weight Tracker importer reads. Epoch seconds and pounds are converted to epoch milliseconds "
-                + "and kilograms. For Pillo " + VERSION + ".",
+                + "and kilograms. For Pillo " + String.join(" and ", Pillo627.VERSIONS) + ".",
             false, builder -> {
                 builder.compatibleWith(new Compatibility(PACKAGE, "Pillo", null, ApkFileType.APK,
-                    null, null, List.of(new AppTarget(VERSION, null, false, null, null)), FormFactor.MOBILE, false));
+                    null, null, List.of(new AppTarget(Pillo627.V630, null, false, null, null), new AppTarget(Pillo627.V627, null, false, null, null)), FormFactor.MOBILE, false));
                 builder.extendWith(PilloWeightExportPatch::extensionStream);
                 builder.execute(context -> {
-                    if (!PACKAGE.equals(context.getPackageMetadata().getPackageName())
-                        || !VERSION.equals(context.getPackageMetadata().getVersionName()))
-                        throw unsupported("Expected original " + PACKAGE + " " + VERSION);
+                    if (!Pillo627.supports(context))
+                        throw unsupported("Expected original " + PACKAGE + " " + String.join(" or ", Pillo627.VERSIONS));
                     validate(Pillo627.classes(context));
                     // 1) store the host activity + add the file-picker fragment.
                     inject(Pillo627.method(context, READING_ACTIVITY, "onCreate"));

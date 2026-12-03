@@ -635,6 +635,15 @@ tasks {
             file("${layout.buildDirectory.get()}/libs/patches-${project.version}.mpp").absolutePath,
             file("${layout.buildDirectory.get()}/verification/pillo-627").absolutePath)
     }
+    register<JavaExec>("verifyPillo630Bundle") {
+        dependsOn("testClasses", "buildAndroid")
+        classpath = sourceSets["test"].runtimeClasspath + files(androidTestJar)
+        mainClass.set("santodan.patches.VerifyPillo627BundleKt")
+        maxHeapSize = "4g"
+        args(file("../../Skills/inspection-evidence/.inspect-pillo-630/base.apk").absolutePath,
+            file("${layout.buildDirectory.get()}/libs/patches-${project.version}.mpp").absolutePath,
+            file("${layout.buildDirectory.get()}/verification/pillo-630").absolutePath, "0.6.30")
+    }
     register<JavaExec>("verifyPilloProgressWeightBundle") {
         dependsOn("testClasses", "buildAndroid")
         classpath = sourceSets["test"].runtimeClasspath + files(androidTestJar)

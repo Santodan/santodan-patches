@@ -997,7 +997,7 @@
     },
     {
       "name": "Pillo - Export weight history to JSON",
-      "description": "Adds an Export weights button to Pillo's Weight > Add record screen that saves the selected profile's weight history to a JSON file ({\"weights\":[{\"date\":<epoch ms>,\"weight\":<kg>}]}), the format the Simple Weight Tracker importer reads. Epoch seconds and pounds are converted to epoch milliseconds and kilograms. For Pillo 0.6.27.",
+      "description": "Adds an Export weights button to Pillo's Weight > Add record screen that saves the selected profile's weight history to a JSON file ({\"weights\":[{\"date\":<epoch ms>,\"weight\":<kg>}]}), the format the Simple Weight Tracker importer reads. Epoch seconds and pounds are converted to epoch milliseconds and kilograms. For Pillo 0.6.30 and 0.6.27.",
       "default": false,
       "dependencies": [],
       "compatiblePackages": [
@@ -1010,6 +1010,13 @@
           "appIconColor": null,
           "signatures": null,
           "targets": [
+            {
+              "version": "0.6.30",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "0.6.27",
               "versionCodes": null,
@@ -1037,6 +1044,13 @@
           "appIconColor": null,
           "signatures": null,
           "targets": [
+            {
+              "version": "0.6.30",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "0.6.27",
               "versionCodes": null,
@@ -1079,6 +1093,13 @@
           "signatures": null,
           "targets": [
             {
+              "version": "0.6.30",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "0.6.27",
               "versionCodes": null,
               "isExperimental": false,
@@ -1113,6 +1134,13 @@
           "signatures": null,
           "targets": [
             {
+              "version": "0.6.30",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "0.6.27",
               "versionCodes": null,
               "isExperimental": false,
@@ -1133,7 +1161,7 @@
     },
     {
       "name": "Pillo - Premium and ad-free",
-      "description": "Enables premium and ad-free state through Pillo's native subscription setters. For 0.6.27; select instead of an external Unlock Premium patch.",
+      "description": "Enables premium and ad-free state through Pillo's native subscription setters. For 0.6.30 and 0.6.27; select instead of an external Unlock Premium patch.",
       "default": false,
       "dependencies": [],
       "compatiblePackages": [
@@ -1146,6 +1174,13 @@
           "appIconColor": null,
           "signatures": null,
           "targets": [
+            {
+              "version": "0.6.30",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "0.6.27",
               "versionCodes": null,
@@ -1173,6 +1208,13 @@
           "appIconColor": null,
           "signatures": null,
           "targets": [
+            {
+              "version": "0.6.30",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "0.6.27",
               "versionCodes": null,
@@ -1209,6 +1251,13 @@
           "appIconColor": null,
           "signatures": null,
           "targets": [
+            {
+              "version": "0.6.30",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "0.6.27",
               "versionCodes": null,

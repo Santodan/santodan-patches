@@ -674,6 +674,21 @@ verification, APK signature verification, and inspection of all resulting manife
 authorities. No resulting authority or app-owned permission may equal one from the
 official installation. Device testing is still required for server-side behavior.
 
+## Pillo 0.6.30
+
+All seven Pillo patches support `xyz.rtrvr.pillo` **0.6.30** (version code 483) and
+0.6.27 through the shared `Pillo627*` contracts. Read [Pillo630.md](docs/Pillo630.md).
+App-named hooks are unchanged except `ProgressScreen$lambda$5` -> `$lambda$6`. R8 renamed
+the obfuscated Compose/coroutine/Room library classes, so keep 0.6.27 descriptors in code
+and translate them with `Pillo627.t`/`Pillo627.name`. Each patch execution selects the
+version through `Pillo627.supports(context)`; verifiers use `Pillo627.use(version)`. The
+runtime picks names from the native ComposerImpl class (`g3.v`/`e3.v`) or the installed
+`versionName` (local backup). The database is now schema 60 (identity
+`402ac8fb48b652baa358133379b9940e`). Restore on 0.6.30 upgrades 0.6.27 (53) and 0.6.20
+(51) archives with the native 51..60 migrations on the staged copy. Run
+`verifyPillo630Bundle` (all seven patches, including export) with `verifyPillo627Bundle`
+and `verifyPillo627Runtime`. Device testing on 0.6.30 is pending.
+
 ## Pillo 0.6.27
 
 The weight import footer must use the text-only `ButtonM-jB83MbM` overload.

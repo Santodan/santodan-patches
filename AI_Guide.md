@@ -51,20 +51,21 @@ still need review. Historical implementations remain unchanged. Run
 `verifyCarScanner242`, `verifyCarScanner242Bundle`, `verifyAndroidBundle` and
 `verifyMorpheDesktopImport` with the current Desktop JAR.
 
-## Fylo File Manager 2.9
+## Fylo File Manager 3.3
 
-For `com.aeroloom.fylofilemanager` **2.9 / 22**, see [Fylo29.md](docs/Fylo29.md).
+For `com.aeroloom.fylofilemanager` **3.3 / 28**, see [Fylo33.md](docs/Fylo33.md).
 The exact-version and unrestricted experimental **Fylo - Enable Pro** patches are
 alternatives. Both preserve the local Pro boolean at startup and billing refresh;
 they do not write purchase records or replace the entitlement vault. The original
 1.9 upstream debug-unlock class is absent. Both patches also skip the Pairip launch
 license-check entry for rebuilt APKs. The structural matcher is version-agnostic:
 it locates the `pro = (entitlement != NONE)` StateFlow diamond by its backbone, so
-the experimental alternative also covers the earlier 2.6 layout; the exact patch
-additionally pins the reviewed 2.9 descriptors (`Ljm1;` seed, `Ljm1;->p` refresh).
-The 2.6 base is no longer in the workspace, so only 2.9 is verified. Run
-`verifyFylo`, `verifyFyloBundle`, and `verifyFyloApk`; retain all original Play
-configuration splits. Device behavior remains unverified.
+the experimental alternative also covers the earlier 2.6/2.9 layouts; the exact
+patch additionally pins the reviewed 3.3 descriptors (`Lyp1;` seed, `Lyp1;->q`
+refresh, `La5g;` NONE enum). The 3.3 original is in
+`E:/Morphe/OriginalApps/Fylo/3.3/`. Run `verifyFylo`, `verifyFyloBundle`, and
+`verifyFyloApk`; retain all original Play configuration splits. Device behavior
+remains unverified.
 
 ## Simple Weight Tracker 4.0.0
 

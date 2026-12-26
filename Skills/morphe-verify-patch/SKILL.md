@@ -32,10 +32,10 @@ after a fix.
   bundle check (including `verifyNuvio111Bundle`, which applies standalone and
   combined selections). Delivered-APK audits are separate:
   `verifyNuvio111Apk`, `verifyNuvioLabelsApk`, `-Pnuvio111TransitionApk=<apk>`.
-- Monet 1.1.2: `verifyMonet`, `verifyMonetBundle` (`verifyMonet111` retained),
-  `verifyMonetDisplayedCards112`/`verifyMonetCatalog112` (+`Runtime`/`Bundle`/`Apk`; the
-  unversioned card/catalog tasks run these). Retained 1.1.1: `verifyMonetDisplayedCards111`
-  and `verifyMonetCatalog111` (+`Runtime`/`Bundle`/`Apk`).
+- Monet 1.1.10 cards/catalog: `verifyMonetDisplayedCards1110`/`verifyMonetCatalog1110`
+  (+`Bundle`/`Apk`, catalog also `Runtime`; the unversioned card/catalog tasks run these).
+  Retained `112`/`111` equivalents. Premium is 1.1.10: `verifyMonet`, `verifyMonetBundle`,
+  `verifyMonetApk` (`verifyMonet112`/`verifyMonet111` retained).
 - Pillo 0.6.30/0.6.27: `verifyPillo630Bundle`, `verifyPillo627Bundle` (same verifier, version arg;
   all seven patches), `verifyPillo627Runtime`; 0.6.20 feature `*Bundle` tasks.
 - Car Scanner 2.2.64: `verifyCarScanner264`, `verifyCarScanner264Bundle` (both alternatives),

@@ -208,21 +208,28 @@ historical fixtures, share complete native references with runtime reflection,
 and audit the delivered APK's reflected bindings. Nuvio evidence routing is in
 `E:\Morphe\Skills\morphe-inspection-evidence\references\nuvio-migrations.md`.
 
-Latest Monet target: **1.1.2** (code 136) for premium, displayed cards and catalog rows.
-Read [Monet112.md](docs/Monet112.md). The regular premium patch derives its targets from
-`MonetPremiumPatch.REVIEWED`; the shared matcher proves billing ownership and semantics
-independent of names, flags, field order or branch layout. Cards/catalog use separate
-`MonetDisplayedCards112` / `MonetCatalogChannels112` contracts and `NativeLayout.v112`
-runtime bindings; 1.1.2 changed registers (picker scratch is now v44), row/item fields
-(`sx0.D`, `iv0.o`), the generic picker (no predicate) and added custom row labels and Seerr
-rows. Unversioned card/catalog tasks run the `112` checks; `verifyMonet111` and the `111`
-card/catalog tasks keep 1.1.1 coverage. Port tooling is in
-`E:\Morphe\Skills\inspection-evidence\.inspect-monet-1.1.2`.
+Latest Monet target: **1.1.10** (code 144) for premium, displayed cards and catalog rows;
+read [Monet1110.md](docs/Monet1110.md). Contracts are `MonetDisplayedCards1110` /
+`MonetCatalogChannels1110`, and the unversioned card/catalog tasks run the `1110` checks.
+The premium matcher resolves `La/a87;->a()Z` on 1.1.10 for both variants; the unversioned
+premium tasks (`verifyMonet`, `verifyMonetBundle`, `verifyMonetApk`) run 1.1.10.
+For unpinned cards and catalog rows, see [MonetAnyVersion.md](docs/MonetAnyVersion.md)
+and `verifyMonetAnyVersionBundle`.
 
-Previous Monet target: **1.1.1** (code 135). Read [Monet111.md](docs/Monet111.md)
+Previous Monet target: **1.1.2** (code 136) for displayed cards and catalog rows; premium
+retained the 1.1.2 target. Read [Monet112.md](docs/Monet112.md). The regular premium patch
+derives its targets from `MonetPremiumPatch.REVIEWED`; the shared matcher proves billing
+ownership and semantics independent of names, flags, field order or branch layout.
+Cards/catalog use separate `MonetDisplayedCards112` / `MonetCatalogChannels112` contracts
+and `NativeLayout.v112` runtime bindings; 1.1.2 changed registers (picker scratch is now
+v44), row/item fields (`sx0.D`, `iv0.o`), the generic picker (no predicate) and added custom
+row labels and Seerr rows. The `112` card/catalog tasks and `verifyMonet112` keep 1.1.2
+coverage; `verifyMonet111` and the `111` card/catalog tasks keep 1.1.1 coverage. Port
+tooling is in `E:\Morphe\Skills\inspection-evidence\.inspect-monet-1.1.2`.
+
+Earlier Monet target: **1.1.1** (code 135). Read [Monet111.md](docs/Monet111.md)
 for the premium/card/catalog migration, exact original evidence, latest verifier
-commands and startup-app investigation. The unversioned card/catalog tasks now
-run the `111` checks. Historical `110` contracts and fixtures remain unchanged.
+commands and startup-app investigation. Historical `110` contracts and fixtures remain unchanged.
 The following 1.1.0 notes describe the preceding port.
 
 For Monet **1.1.0** **Displayed Cards** above 20 (existing 1.0.97 support retained), see
@@ -277,12 +284,13 @@ future-compatibility guarantee. Existing 1.0.97 support is retained, not extende
 The user reported on 2026-10-29 that the updated premium patch appears to work on
 their device; the selected alternative and individual lifecycle checks were not
 specified. Keep this user-reported result distinct from local DEX/rebuild checks.
-Run `verifyMonet`, `verifyMonetBundle`, `verifyAndroidBundle` and
-`verifyMorpheDesktopImport`. Both card-limit and catalog-row patches also support 1.1.0.
+Run `verifyMonet`, `verifyMonet112`, `verifyMonetBundle`, `verifyMonetApk`,
+`verifyAndroidBundle` and `verifyMorpheDesktopImport`. Both card-limit and catalog-row
+patches also support 1.1.0.
 
 The bundle targets Morphe Patcher **2.0.0** (first validated with Desktop 1.19.0).
 `verifyMorpheDesktopImport` defaults to the newest `morphe-desktop-*-all.jar` in
-`E:\Morphe` (currently 2.3.0); `-PmorpheDesktopJar=<path>` overrides it. Read
+`E:\Morphe` (currently 2.8.0); `-PmorpheDesktopJar=<path>` overrides it. Read
 `docs/MorpheCompatibility.md` for compatibility constructors, form factors,
 on-demand resource extraction and exact Desktop import verification. Do not
 validate this bundle with the older 1.18.1 CLI. Keep smali aligned with the
@@ -376,7 +384,7 @@ Paths below are relative to `E:\Morphe\santodan-patches` unless stated otherwise
 | `../backups/workspaces/` | Historical backup/staging workspaces; use the main repository for active work |
 | `../Apps/` | Patched app outputs; do not use as original patch inputs |
 
-As of 2026-11-23 the latest local originals are NuvioTV `1.1.1`, Monet `1.1.1`,
+As of 2026-11-23 the latest local originals are NuvioTV `1.1.1`, Monet `1.1.10`,
 Pillo `0.6.27`, Car Scanner `2.2.42`, TFD Companion `1.1.6`, Fylo `2.6` and Reddit
 `2026.47.0` (2026.45.0 is also present). Reddit content filters and home flairs target `2026.47.0`; Start as
 guest still targets `2026.37.0`. The separate upstream-style 2026.45.0 filter work

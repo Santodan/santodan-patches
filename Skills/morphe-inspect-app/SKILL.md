@@ -15,8 +15,8 @@ app's newest `docs/<App><version>.md`. Check `git status --short`.
 Originals are in `OriginalApps/` (`Apps/` holds outputs only). Confirm package and
 version from the manifest, not the filename. Latest originals and repo targets:
 NuvioTV 1.1.1 (`NuvioTV-1.1.1.apk`; `OriginalApps/NuvioTV/` is the upstream source
-checkout, not proof of release DEX), Monet 1.1.2 (port tools in
-`.inspect-monet-1.1.2`), Pillo 0.6.30 (`Pillo-Pill-Reminder-Alarm_0.6.30_apkcube.apks`;
+checkout, not proof of release DEX), Monet 1.1.10 (evidence
+`.inspect-monet-1.1.10`, port tools in `.inspect-monet-1.1.2`), Pillo 0.6.30 (`Pillo-Pill-Reminder-Alarm_0.6.30_apkcube.apks`;
 evidence `.inspect-pillo-630`),
 Car Scanner 2.2.64 (arm64 only; evidence in
 `.inspect-carscanner-2.2.64`, porting recipe in `docs/CarScanner264.md`), TFD Companion 1.1.6 (`.apks`), Fylo 2.9, MEO 5.7.0.

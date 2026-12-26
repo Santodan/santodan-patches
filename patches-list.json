@@ -253,6 +253,40 @@
               "isExperimental": false,
               "minSdk": 26,
               "description": null
+            },
+            {
+              "version": "1.1.10",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Monet - Individual Nuvio catalog rows (Experimental, any version)",
+      "description": "Select individual NuvioTV catalogs as content rows on any Monet version whose media row code can be recognised. If anything needed is missing, it stops without changing the app. Use the regular patch for a listed version. Select only one variant.",
+      "default": false,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.klevico.monet",
+          "name": "Monet",
+          "description": null,
+          "apkFileType": "APK",
+          "formFactor": "TV",
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
             }
           ]
         }
@@ -261,7 +295,7 @@
     },
     {
       "name": "Monet - Unlimited displayed cards",
-      "description": "Remove the 20-card limit from Displayed Cards. Add -10, +10 and Max to the original themed picker, preserving its layout and single-card steps.",
+      "description": "Remove the 20-card limit from Displayed Cards. Monet 1.1.10 gets larger values and Max in its original selector; older versions get -10, +10 and Max in the original themed picker.",
       "default": false,
       "dependencies": [],
       "compatiblePackages": [
@@ -299,6 +333,40 @@
               "version": "1.1.2",
               "versionCodes": null,
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "1.1.10",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Monet - Unlimited displayed cards (Experimental, any version)",
+      "description": "Remove the 20-card limit from Displayed Cards on any Monet version whose card selector can be recognised. If anything needed is missing, it stops without changing the app. Use the regular patch for a listed version. Select only one variant.",
+      "default": false,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.klevico.monet",
+          "name": "Monet",
+          "description": null,
+          "apkFileType": "APK",
+          "formFactor": "TV",
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -309,7 +377,7 @@
     },
     {
       "name": "Monet - Unlock premium",
-      "description": "Original premium unlock from Doom's Patches, updated here for Monet 1.1.2. Unlock local premium features. Select only one Monet premium patch.",
+      "description": "Original premium unlock from Doom's Patches, updated here for Monet 1.1.10. Unlock local premium features. Select only one Monet premium patch.",
       "default": false,
       "dependencies": [],
       "compatiblePackages": [
@@ -345,6 +413,13 @@
             },
             {
               "version": "1.1.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "1.1.10",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 26,
@@ -357,7 +432,7 @@
     },
     {
       "name": "Monet - Unlock premium (Experimental, any version)",
-      "description": "Original premium unlock from Doom's Patches, verified on Monet 1.1.2. No version restriction; validates billing ownership and evaluator semantics, not obfuscated names, flags, field order or branch layout. Future layouts may still be unsupported. Select only one Monet premium patch.",
+      "description": "Original premium unlock from Doom's Patches, verified on Monet 1.1.10. No version restriction; validates billing ownership and evaluator semantics, not obfuscated names, flags, field order or branch layout. Future layouts may still be unsupported. Select only one Monet premium patch.",
       "default": false,
       "dependencies": [],
       "compatiblePackages": [

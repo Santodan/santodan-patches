@@ -13,7 +13,8 @@ are discovery hints. Recheck `E:\Morphe\OriginalApps` before choosing a target.
 | `.inspect-nuvio-beta8` … `-beta12` | Historical Nuvio fixtures and reports; Gradle regression tasks still read them. Comparison dumps archived. |
 | `.inspect-nuvio-mobile` | Upstream NuvioMobile checkout; not proof of TV release DEX. |
 | `.inspect-nuvio-ui` | Small historical UI contract note and helper. |
-| **`.inspect-monet-1.1.2`** | Latest Monet contracts and reusable port tools (type map, liveness, reaching definitions, alignment); start with `notes.md`. |
+| **`.inspect-monet-1.1.10`** | Monet 1.1.10 (current original) DEX, used for the cards and catalog port. |
+| `.inspect-monet-1.1.2` | Monet 1.1.2 contracts and reusable port tools (type map, liveness, reaching definitions, alignment); start with `notes.md`. |
 | `.inspect-monet-1.1.1` | Monet 1.1.1 contracts and startup investigation. |
 | `.inspect-monet-1.1.0`, `.inspect-monet-1.0.97` | Historical Monet contracts, picker investigation, reports. |
 | **`.inspect-pillo-630`** | Pillo 0.6.30 (APKCube) base, root DEX and arm64/en/xxxhdpi splits; target of `verifyPillo630Bundle`. |

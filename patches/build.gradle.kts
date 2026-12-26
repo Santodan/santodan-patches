@@ -36,12 +36,23 @@ tasks.register<JavaExec>("verifyNuvioUpdateUiRuntime") {
         file("${layout.buildDirectory.get()}/verification/update-ui-runtime").absolutePath)
 }
 
+// Monet 1.1.10 premium: the unversioned task runs the newest reviewed input.
 tasks.register<JavaExec>("verifyMonet") {
     dependsOn("testClasses")
     classpath = sourceSets["test"].runtimeClasspath
     mainClass.set("santodan.patches.VerifyMonet")
-    args(file("../../OriginalApps/monet-1.1.2.apk").absolutePath,
+    args(file("../../OriginalApps/monet-1.1.10.apk").absolutePath,
         layout.buildDirectory.file("verification/monet/evaluator.dex").get().asFile.absolutePath,
+        "La/a87;->a()Z", "La/te0;", "b")
+}
+
+// Retained 1.1.2 premium coverage for the shared matcher; the regular patch still accepts 1.1.2.
+tasks.register<JavaExec>("verifyMonet112") {
+    dependsOn("testClasses")
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("santodan.patches.VerifyMonet")
+    args(file("../../OriginalApps/monet-1.1.2.apk").absolutePath,
+        layout.buildDirectory.file("verification/monet/evaluator-112.dex").get().asFile.absolutePath,
         "La/dz5;->a()Z", "La/n70;", "b")
 }
 
@@ -110,7 +121,7 @@ tasks.register<JavaExec>("verifyMonetBundle") {
     classpath = sourceSets["test"].runtimeClasspath
     mainClass.set("santodan.patches.VerifyMonetBundleKt")
     maxHeapSize = "3g"
-    args(file("../../OriginalApps/monet-1.1.2.apk").absolutePath,
+    args(file("../../OriginalApps/monet-1.1.10.apk").absolutePath,
         layout.buildDirectory.file("libs/patches-${project.version}.mpp").get().asFile.absolutePath,
         layout.buildDirectory.dir("verification/monet/bundle").get().asFile.absolutePath)
 }
@@ -119,8 +130,8 @@ tasks.register<JavaExec>("verifyMonetApk") {
     dependsOn("testClasses")
     classpath = sourceSets["test"].runtimeClasspath
     mainClass.set("santodan.patches.VerifyMonetApk")
-    args(file("../../OriginalApps/monet-1.1.2.apk").absolutePath,
-        file(providers.gradleProperty("monetApk").getOrElse("../../Apps/Monet/monet-1.1.2-premium-experimental-unsigned.apk")).absolutePath)
+    args(file("../../OriginalApps/monet-1.1.10.apk").absolutePath,
+        file(providers.gradleProperty("monetApk").getOrElse("../../Apps/Monet/Monet-1.1.10-patches-0.24.0-unsigned.apk")).absolutePath)
 }
 
 val patchVersionSource = layout.buildDirectory.dir("generated/sources/patchVersion")
@@ -298,6 +309,7 @@ sourceSets["test"].java.srcDir("../extensions/pillo-local-backup/src/main/java")
 sourceSets["test"].java.srcDir("../extensions/pillo-weight-summary/src/main/java")
 tasks.named<org.gradle.api.tasks.compile.JavaCompile>("compileTestJava") {
     source(file("../extensions/nuvio-introdb/src/main/java/software/santodan/extension/nuviointro/Submission.java"))
+    source(file("../extensions/monet-displayed-cards/src/main/java/software/santodan/extension/monetcards/CardLimit.java"))
     source(file("../extensions/nuvio-introdb/src/main/java/software/santodan/extension/nuviointro/IntroDbClient.java"))
     source(file("../extensions/nuvio-introdb/src/main/java/software/santodan/extension/nuviointro/SegmentCapture.java"))
     source(file("../extensions/nuvio-playback-buttons/src/main/java/software/santodan/extension/nuviobuttons/ButtonLayout.java"))
@@ -1587,19 +1599,19 @@ tasks.register<JavaExec>("verifyNuvio111RemainingSyncRuntime") {
 
 
 tasks.register("verifyMonetCatalogRuntime") {
-    dependsOn("verifyMonetCatalog112Runtime")
+    dependsOn("verifyMonetCatalog1110Runtime")
 }
 
 tasks.register("verifyMonetCatalog") {
-    dependsOn("verifyMonetCatalog112")
+    dependsOn("verifyMonetCatalog1110")
 }
 
 tasks.register("verifyMonetCatalogBundle") {
-    dependsOn("verifyMonetCatalog112Bundle")
+    dependsOn("verifyMonetCatalog1110Bundle")
 }
 
 tasks.register("verifyMonetCatalogApk") {
-    dependsOn("verifyMonetCatalog112Apk")
+    dependsOn("verifyMonetCatalog1110Apk")
 }
 
 tasks.register<JavaExec>("verifyMonetCatalog110") {
@@ -1682,15 +1694,15 @@ tasks.register<JavaExec>("verifyMonetDisplayedCards110Apk") {
 }
 
 tasks.register("verifyMonetDisplayedCards") {
-    dependsOn("verifyMonetDisplayedCards112")
+    dependsOn("verifyMonetDisplayedCards1110")
 }
 
 tasks.register("verifyMonetDisplayedCardsBundle") {
-    dependsOn("verifyMonetDisplayedCards112Bundle")
+    dependsOn("verifyMonetDisplayedCards1110Bundle")
 }
 
 tasks.register("verifyMonetDisplayedCardsApk") {
-    dependsOn("verifyMonetDisplayedCards112Apk")
+    dependsOn("verifyMonetDisplayedCards1110Apk")
 }
 
 // Reviewed Monet 1.1.1 contracts; historical fixture tasks remain unchanged.
@@ -1841,7 +1853,97 @@ tasks.register<JavaExec>("verifyMonetDisplayedCards112Apk") {
         providers.gradleProperty("monetCards112Premium").getOrElse("false"))
 }
 
+tasks.register<JavaExec>("verifyMonetCatalog1110") {
+    dependsOn("testClasses")
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("santodan.patches.VerifyMonetCatalog1110")
+    args(file("../../OriginalApps/monet-1.1.10.apk").absolutePath,
+        layout.buildDirectory.file("verification/monet/catalog-1110-hooks.dex").get().asFile.absolutePath)
+}
+
+tasks.register<JavaExec>("verifyMonetCatalog1110Runtime") {
+    dependsOn("testClasses")
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("santodan.patches.VerifyMonetCatalog1110Runtime")
+    args(file("../extensions/monet-catalog-channels/src/main/java/software/santodan/extension/monetchannels/MonetCatalogChannels.java").absolutePath,
+        layout.buildDirectory.dir("verification/monet/catalog-1110-runtime").get().asFile.absolutePath,
+        file("src/test/fixtures/monet-catalog-1110/Fixture.java").absolutePath)
+}
+
+tasks.register<JavaExec>("verifyMonetCatalog1110Bundle") {
+    dependsOn("testClasses", "buildAndroid")
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("santodan.patches.VerifyMonetCatalog1110BundleKt")
+    maxHeapSize = "3g"
+    args(file("../../OriginalApps/monet-1.1.10.apk").absolutePath,
+        layout.buildDirectory.file("libs/patches-${project.version}.mpp").get().asFile.absolutePath,
+        layout.buildDirectory.dir("verification/monet/catalog-1110-bundle").get().asFile.absolutePath)
+}
+
+tasks.register<JavaExec>("verifyMonetCatalog1110Apk") {
+    dependsOn("testClasses")
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("santodan.patches.VerifyMonetCatalog1110Apk")
+    args(file("../../OriginalApps/monet-1.1.10.apk").absolutePath,
+        file(providers.gradleProperty("monetCatalog1110Apk").getOrElse("../../Apps/Monet/monet-1.1.10-catalog-rows-unsigned.apk")).absolutePath,
+        providers.gradleProperty("monetCatalog1110Cards").getOrElse("false"))
+}
+
+// Monet 1.1.10 replaced the number picker by a value selector; no Compose fixtures are needed.
+tasks.register<JavaExec>("verifyMonetDisplayedCards1110") {
+    dependsOn("testClasses")
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("santodan.patches.VerifyMonetDisplayedCards1110")
+    args(file("../../OriginalApps/monet-1.1.10.apk").absolutePath,
+        layout.buildDirectory.file("verification/monet/displayed-cards-1110-hooks.dex").get().asFile.absolutePath)
+}
+
+tasks.register<JavaExec>("verifyMonetDisplayedCards1110Bundle") {
+    dependsOn("testClasses", "buildAndroid")
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("santodan.patches.VerifyMonetDisplayedCards1110BundleKt")
+    maxHeapSize = "3g"
+    args(file("../../OriginalApps/monet-1.1.10.apk").absolutePath,
+        layout.buildDirectory.file("libs/patches-${project.version}.mpp").get().asFile.absolutePath,
+        layout.buildDirectory.dir("verification/monet/displayed-cards-1110-bundle").get().asFile.absolutePath)
+}
+
+tasks.register<JavaExec>("verifyMonetDisplayedCards1110Apk") {
+    dependsOn("testClasses")
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("santodan.patches.VerifyMonetDisplayedCards1110Apk")
+    args(file("../../OriginalApps/monet-1.1.10.apk").absolutePath,
+        file(providers.gradleProperty("monetCards1110Apk").getOrElse("../../Apps/Monet/monet-1.1.10-displayed-cards-unsigned.apk")).absolutePath)
+}
+
 // Fylo's latest Google Play original, preserving the configuration splits separately.
+val monetRetained = providers.gradleProperty("monetRetained")
+    .getOrElse(layout.buildDirectory.dir("verification/monet").get().asFile.absolutePath)
+
+tasks.register<JavaExec>("verifyMonetAnyVersion") {
+    dependsOn("testClasses")
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("santodan.patches.VerifyMonetAny")
+    maxHeapSize = "5g"
+    args(file("../../OriginalApps/monet-1.1.10.apk").absolutePath, file("../../OriginalApps/monet-1.1.2.apk").absolutePath,
+        file("$monetRetained/catalog-111-bundle/selection-0").absolutePath,
+        file("$monetRetained/displayed-cards-111-bundle/selection-0").absolutePath,
+        file("../../Skills/inspection-evidence/.inspect-monet-1.0.97/installed-before-content-v2.apk").absolutePath,
+        layout.buildDirectory.dir("verification/monet/any-version").get().asFile.absolutePath,
+        file("../extensions/monet-catalog-channels/src/main/java/software/santodan/extension/monetchannels/MonetCatalogChannels.java").absolutePath,
+        file("src/test/fixtures/monet-catalog-1110/Fixture.java").absolutePath)
+}
+
+tasks.register<JavaExec>("verifyMonetAnyVersionBundle") {
+    dependsOn("testClasses", "buildAndroid")
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("santodan.patches.VerifyMonetAnyBundleKt")
+    maxHeapSize = "5g"
+    args(file("../../OriginalApps/monet-1.1.10.apk").absolutePath, file("../../OriginalApps/monet-1.1.2.apk").absolutePath,
+        layout.buildDirectory.file("libs/patches-${project.version}.mpp").get().asFile.absolutePath,
+        layout.buildDirectory.dir("verification/monet/any-version-bundle").get().asFile.absolutePath)
+}
+
 tasks.register<JavaExec>("verifyFylo") {
     dependsOn("testClasses")
     classpath = sourceSets["test"].runtimeClasspath

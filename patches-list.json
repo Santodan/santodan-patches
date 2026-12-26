@@ -4,7 +4,7 @@
   "patches": [
     {
       "name": "Car Scanner - Premium status",
-      "description": "Enables premium status in Car Scanner 2.1.50, 2.2.21, 2.2.42 and 2.2.52 (arm64; 2.2.42 also x86_64); preserves settings, profiles and ECU initialization. Select only one Car Scanner premium patch.",
+      "description": "Enables premium status in Car Scanner 2.1.50, 2.2.21, 2.2.42, 2.2.52 and 2.2.64 (arm64; 2.2.42 also x86_64); preserves settings, profiles and ECU initialization. Select only one Car Scanner premium patch.",
       "default": false,
       "dependencies": [],
       "compatiblePackages": [
@@ -40,6 +40,13 @@
             },
             {
               "version": "2.2.52",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "2.2.64",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 23,

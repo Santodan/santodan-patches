@@ -38,9 +38,10 @@ after a fix.
   and `verifyMonetCatalog111` (+`Runtime`/`Bundle`/`Apk`).
 - Pillo 0.6.30/0.6.27: `verifyPillo630Bundle`, `verifyPillo627Bundle` (same verifier, version arg;
   all seven patches), `verifyPillo627Runtime`; 0.6.20 feature `*Bundle` tasks.
-- Car Scanner 2.2.52: `verifyCarScanner252`, `verifyCarScanner252Bundle` (both alternatives),
+- Car Scanner 2.2.64: `verifyCarScanner264`, `verifyCarScanner264Bundle` (both alternatives),
   `verifyCarScannerGeneric` (the experimental structural fallback must reproduce the exact
-  2.2.52 output byte for byte and fail safe on malformed input). Retained 2.2.42:
+  2.2.52 and 2.2.64 output byte for byte and fail safe on malformed input). Retained
+  2.2.52: `verifyCarScanner252`, `verifyCarScanner252Bundle`; 2.2.42:
   `verifyCarScanner242`, `verifyCarScanner242Bundle`. `verifyCarScanner221Bundle` needs
   `Car_Scanner-2.2.21.apk`, which is not in the workspace.
 - Fylo 2.9: `verifyFylo`, `verifyFyloBundle`, `verifyFyloApk`. TFD: `verifyFirstDescendant*`.

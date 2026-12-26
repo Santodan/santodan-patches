@@ -20,7 +20,8 @@ are discovery hints. Recheck `E:\Morphe\OriginalApps` before choosing a target.
 | **`.inspect-pillo-627-play`** | Authoritative Pillo 0.6.27 Google Play base and DEX fixtures. |
 | `.inspect-pillo-627` | APKPure-era Pillo notes and comparison tools; dumps archived. |
 | `.inspect-pillo-620` | Historical Pillo fixtures used by existing Gradle tasks. |
-| **`.inspect-carscanner-2.2.52`** | Car Scanner 2.2.52 arm64 (current original): extracted store/AOT/guard/decoder libs, decoded `CarScannerMaui.dll`, and `provenance.json` with every hash, token, RVA and AOT slot used by `CarScanner252`. Start there for the next port. |
+| **`.inspect-carscanner-2.2.64`** | Car Scanner 2.2.64 arm64 (current original): extracted store/AOT/guard/decoder libs, decoded `CarScannerMaui.dll`, analysis scripts, and `provenance.json` with every hash, token, RVA and AOT slot used by `CarScanner264`. Start there for the next port. |
+| `.inspect-carscanner-2.2.52` | Car Scanner 2.2.52 arm64 (retained): extracted store/AOT/guard/decoder libs, decoded `CarScannerMaui.dll`, and `provenance.json` for `CarScanner252`. |
 | `.inspect-carscanner-2.2.42-arm64` | Car Scanner 2.2.42 arm64 AOT/assembly audits and CLI outputs. |
 | `.inspect-carscanner-2.2.42` | 2.2.42 x86_64 layout: managed DLLs, audits, stable/experimental CLI runs. |
 | `.inspect-carscanner-2.2.42-model-wait` | Arm64 PE-alignment/model-wait hang investigation (device dumps, aligned APKs). |

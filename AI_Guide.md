@@ -4,31 +4,29 @@ Never commit, push, or run a publishing workflow without an explicit user reques
 for that action on the current changes. Authorization for an earlier release
 does not authorize a follow-up fix or another commit.
 
-## Car Scanner 2.2.52
+## Car Scanner 2.2.64
 
-Latest target: **2.2.52 / arm64-v8a only**, `com.ovz.carscanner`. Original
-`../OriginalApps/Car_Scanner-2.2.52.apk`. Read [CarScanner252.md](docs/CarScanner252.md);
+Latest target: **2.2.64 / arm64-v8a only**, `com.ovz.carscanner`. Original
+`../OriginalApps/Car_Scanner-2.2.64.apk`. Read [CarScanner264.md](docs/CarScanner264.md);
 evidence and `provenance.json` are in
-`E:/Morphe/Skills/inspection-evidence/.inspect-carscanner-2.2.52`. `CarScanner252`
+`E:/Morphe/Skills/inspection-evidence/.inspect-carscanner-2.2.64`. `CarScanner264`
 adds the reviewed implementation; the dispatcher selects it by assembly-store hash
-before 2.2.42/2.2.21, and 2.1.50 keeps its separate blob path. Guard
-(`libusbtransport.so`) and decoder (`libvndctx.so`) are byte-identical to
-2.2.21/2.2.42, so the exit scheduler (`0x2abf0`) and decoder seeds
-(`0x25d68`, `0x23fcc`) are unchanged; only store, `CarScannerMaui.dll` and the AOT
-image differ. The block starts four-byte aligned (`9818840`), so the generic
-`(-start) & 3` leading padding is zero. Both premium alternatives use `CarScanner252`
-for 2.2.52. The **experimental** alternative now also handles unknown future arm64
-builds via `CarScannerGeneric`: it finds the premium getter and ECU predicate by
-metadata identity (name + signature), resolves the compiled AOT bodies through the
-`mono_aot_file_info` method-address table (format 187), rebuilds the store
-generically, verifies the guard/decoder at their known words, and throws (fails
-safe) if anything cannot be located — it is best effort, not an automatic port.
-Run `verifyCarScanner252`, `verifyCarScanner252Bundle`, `verifyCarScannerGeneric`
-(proves generic == exact on 2.2.52 and fails safe), `verifyAndroidBundle` and
-`verifyMorpheDesktopImport` with the current Desktop JAR. `verifyCarScanner221Bundle`
-needs `Car_Scanner-2.2.21.apk`, which is absent from the workspace; 2.2.21 is
-unchanged. Do not manually bump versions; do not commit, push or install without an
-explicit request.
+after 2.2.52 and before 2.2.42/2.2.21, and 2.1.50 keeps its separate blob path.
+Guard (`libusbtransport.so`) and decoder (`libvndctx.so`) are byte-identical to
+2.2.52, so the exit scheduler (`0x2abf0`) and decoder seeds (`0x25d68`, `0x23fcc`)
+are unchanged; only store, `CarScannerMaui.dll` and the AOT image differ. The block
+starts at 10135639 (3 mod 4), so the generic `(-start) & 3` leading padding is one
+byte. The ECU predicate compiler-generated name is obfuscated (`OBDDataReader/<>c.k`,
+token `0x06002dd2`, 223 IL bytes); `CarScannerGeneric` falls back to the unique
+bool(string) method whose IL starts `call get_AppMarket; ldc.i4.0; bne.un.s` when
+the old `<Initialize>b__181_0` name is absent. Both premium alternatives use
+`CarScanner264` for 2.2.64; retained `CarScanner252`/`CarScanner242`/`CarScanner221`
+handle older builds. Run `verifyCarScanner264`, `verifyCarScanner264Bundle`,
+`verifyCarScannerGeneric` (proves generic == exact on 2.2.52 and 2.2.64, and fails
+safe), `verifyAndroidBundle` and `verifyMorpheDesktopImport` with the current Desktop
+JAR. `verifyCarScanner221Bundle` needs `Car_Scanner-2.2.21.apk`, which is absent
+from the workspace; 2.2.21 is unchanged. Do not manually bump versions; do not
+commit, push or install without an explicit request.
 
 ## Car Scanner 2.2.42
 

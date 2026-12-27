@@ -386,7 +386,7 @@ Paths below are relative to `E:\Morphe\santodan-patches` unless stated otherwise
 | `../Apps/` | Patched app outputs; do not use as original patch inputs |
 
 As of 2026-11-23 the latest local originals are NuvioTV `1.1.1`, Monet `1.1.10`,
-Pillo `0.6.27`, Car Scanner `2.2.42`, TFD Companion `1.1.6`, Fylo `2.6` and Reddit
+Pillo `0.6.31`, Car Scanner `2.2.42`, TFD Companion `1.1.6`, Fylo `2.6` and Reddit
 `2026.47.0` (2026.45.0 is also present). Reddit content filters and home flairs target `2026.47.0`; Start as
 guest still targets `2026.37.0`. The separate upstream-style 2026.45.0 filter work
 lives in `E:\Morphe\morphe-patches-santodan`. These are discovery hints, not
@@ -680,6 +680,15 @@ Verification must include applying both patches to the real APKM, DEX and cross-
 verification, APK signature verification, and inspection of all resulting manifest
 authorities. No resulting authority or app-owned permission may equal one from the
 official installation. Device testing is still required for server-side behavior.
+
+## Pillo 0.6.31
+
+All seven Pillo patches support **0.6.31** (version code 495), including **Premium and ad-free**.
+Read [Pillo631.md](docs/Pillo631.md). R8 renamed more
+library classes, `firstOnIO` was removed, and the database is schema 62. Run
+`verifyPillo631Bundle` with the 0.6.30/0.6.27 checks. Device testing is pending.
+For unpinned alternatives, see [PilloAnyVersion.md](docs/PilloAnyVersion.md) and
+`verifyPilloAnyVersion`.
 
 ## Pillo 0.6.30
 

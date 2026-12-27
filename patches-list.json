@@ -1079,7 +1079,7 @@
     },
     {
       "name": "Pillo - Export weight history to JSON",
-      "description": "Adds an Export weights button to Pillo's Weight > Add record screen that saves the selected profile's weight history to a JSON file ({\"weights\":[{\"date\":<epoch ms>,\"weight\":<kg>}]}), the format the Simple Weight Tracker importer reads. Epoch seconds and pounds are converted to epoch milliseconds and kilograms. For Pillo 0.6.30 and 0.6.27.",
+      "description": "Adds an Export weights button to Pillo's Weight > Add record screen that saves the selected profile's weight history to a JSON file ({\"weights\":[{\"date\":<epoch ms>,\"weight\":<kg>}]}), the format the Simple Weight Tracker importer reads. Epoch seconds and pounds are converted to epoch milliseconds and kilograms. For Pillo 0.6.31, 0.6.30, 0.6.27.",
       "default": false,
       "dependencies": [],
       "compatiblePackages": [
@@ -1093,6 +1093,13 @@
           "signatures": null,
           "targets": [
             {
+              "version": "0.6.31",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "0.6.30",
               "versionCodes": null,
               "isExperimental": false,
@@ -1104,6 +1111,33 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Pillo - Export weight history to JSON (Experimental, any version)",
+      "description": "Adds an Export weights button to Pillo's Weight > Add record screen that saves the selected profile's weight history to a JSON file ({\"weights\":[{\"date\":<epoch ms>,\"weight\":<kg>}]}), the format the Simple Weight Tracker importer reads. Epoch seconds and pounds are converted to epoch milliseconds and kilograms. No version restriction: every app contract is resolved from the selected APK, and a release whose layout cannot be resolved is rejected unchanged. Select either this or the regular patch, not both.",
+      "default": false,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "xyz.rtrvr.pillo",
+          "name": "Pillo",
+          "description": null,
+          "apkFileType": "APK",
+          "formFactor": "MOBILE",
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -1126,6 +1160,13 @@
           "appIconColor": null,
           "signatures": null,
           "targets": [
+            {
+              "version": "0.6.31",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "0.6.30",
               "versionCodes": null,
@@ -1160,6 +1201,33 @@
       "options": []
     },
     {
+      "name": "Pillo - Hybrid Lock-Screen Notifications (Experimental, any version)",
+      "description": "Use fullscreen alarms while the phone is locked and banner notifications while it is unlocked. Select Pillo's Banner/Light notification mode. No version restriction: every app contract is resolved from the selected APK, and a release whose layout cannot be resolved is rejected unchanged. Select either this or the regular patch, not both.",
+      "default": false,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "xyz.rtrvr.pillo",
+          "name": "Pillo",
+          "description": null,
+          "apkFileType": "APK",
+          "formFactor": "MOBILE",
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Pillo - Import weight history from JSON",
       "description": "Adds a native Import weights JSON button above Skip in Weight > Add record. Imports SWT backup weights with their dates into the selected profile, with kg/lb selection and duplicate skipping.",
       "default": false,
@@ -1174,6 +1242,13 @@
           "appIconColor": null,
           "signatures": null,
           "targets": [
+            {
+              "version": "0.6.31",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "0.6.30",
               "versionCodes": null,
@@ -1193,6 +1268,33 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Pillo - Import weight history from JSON (Experimental, any version)",
+      "description": "Adds a native Import weights JSON button above Skip in Weight > Add record. Imports SWT backup weights with their dates into the selected profile, with kg/lb selection and duplicate skipping. No version restriction: every app contract is resolved from the selected APK, and a release whose layout cannot be resolved is rejected unchanged. Select either this or the regular patch, not both.",
+      "default": false,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "xyz.rtrvr.pillo",
+          "name": "Pillo",
+          "description": null,
+          "apkFileType": "APK",
+          "formFactor": "MOBILE",
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -1216,6 +1318,13 @@
           "signatures": null,
           "targets": [
             {
+              "version": "0.6.31",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "0.6.30",
               "versionCodes": null,
               "isExperimental": false,
@@ -1242,8 +1351,8 @@
       "options": []
     },
     {
-      "name": "Pillo - Premium and ad-free",
-      "description": "Enables premium and ad-free state through Pillo's native subscription setters. For 0.6.30 and 0.6.27; select instead of an external Unlock Premium patch.",
+      "name": "Pillo - Local backup and restore (Experimental, any version)",
+      "description": "Adds local-file export and restore of Pillo's database, settings and app-managed files, without Google sign-in. Restore replaces current data, keeps a recovery backup and restarts Pillo. No version restriction: every app contract is resolved from the selected APK, and a release whose layout cannot be resolved is rejected unchanged. Select either this or the regular patch, not both.",
       "default": false,
       "dependencies": [],
       "compatiblePackages": [
@@ -1257,6 +1366,40 @@
           "signatures": null,
           "targets": [
             {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Pillo - Premium and ad-free",
+      "description": "Enables premium and ad-free state through Pillo's native subscription setters. Select only one variant.",
+      "default": false,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "xyz.rtrvr.pillo",
+          "name": "Pillo",
+          "description": null,
+          "apkFileType": "APK",
+          "formFactor": "MOBILE",
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": "0.6.31",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "0.6.30",
               "versionCodes": null,
               "isExperimental": false,
@@ -1268,6 +1411,33 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Pillo - Premium and ad-free (Experimental, any version)",
+      "description": "Enables premium and ad-free state through Pillo's native subscription setters. Select only one variant. No version restriction; requires a unique match for the native subscription layout.",
+      "default": false,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "xyz.rtrvr.pillo",
+          "name": "Pillo",
+          "description": null,
+          "apkFileType": "APK",
+          "formFactor": "MOBILE",
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -1291,6 +1461,13 @@
           "signatures": null,
           "targets": [
             {
+              "version": "0.6.31",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "0.6.30",
               "versionCodes": null,
               "isExperimental": false,
@@ -1309,6 +1486,33 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Pillo - Weight change summaries (Experimental, any version)",
+      "description": "Adds signed Total weight change, an All default filter, a selectable comparison date, and Last 30 days / Last 15 days / Change summaries using full profile history. No version restriction: every app contract is resolved from the selected APK, and a release whose layout cannot be resolved is rejected unchanged. Select either this or the regular patch, not both.",
+      "default": false,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "xyz.rtrvr.pillo",
+          "name": "Pillo",
+          "description": null,
+          "apkFileType": "APK",
+          "formFactor": "MOBILE",
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -1334,6 +1538,13 @@
           "signatures": null,
           "targets": [
             {
+              "version": "0.6.31",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "0.6.30",
               "versionCodes": null,
               "isExperimental": false,
@@ -1352,6 +1563,35 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Pillo - Weight in Progress (Experimental, any version)",
+      "description": "Shows the native weight graph, weight-change summaries and dated record list below the existing Progress calendar. Includes Weight change summaries. No version restriction: every app contract is resolved from the selected APK, and a release whose layout cannot be resolved is rejected unchanged. Select either this or the regular patch, not both.",
+      "default": false,
+      "dependencies": [
+        "Pillo - Weight change summaries (Experimental, any version)"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "xyz.rtrvr.pillo",
+          "name": "Pillo",
+          "description": null,
+          "apkFileType": "APK",
+          "formFactor": "MOBILE",
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
               "description": null
             }
           ]

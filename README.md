@@ -14,7 +14,7 @@ https://github.com/Santodan/santodan-patches
 ## Patches
 
 <!-- PATCHES_START -->
-> **[v0.24.0](https://github.com/Santodan/santodan-patches/releases/tag/v0.24.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;47 patches total
+> **[v0.24.0](https://github.com/Santodan/santodan-patches/releases/tag/v0.24.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;55 patches total
 <details>
 <summary>📦 Car Scanner ELM OBD2&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -222,45 +222,52 @@ Metadata selection and the independent Continue Watching/library artwork switche
 </details>
 
 <details>
-<summary>📦 Pillo&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
+<summary>📦 Pillo&nbsp;&nbsp;•&nbsp;&nbsp;14 patches</summary>
 <br>
 
-Pillo's hybrid notification patch supports 0.6.27, with existing 0.6.19/0.6.20 support retained. In Pillo's Banner/Light mode, it keeps fullscreen alarms while the device is locked and uses banner notifications while the device is unlocked.
+Pillo's hybrid notification patch supports 0.6.31, with existing 0.6.30/0.6.27/0.6.20/0.6.19 support retained. In Pillo's Banner/Light mode, it keeps fullscreen alarms while the device is locked and uses banner notifications while the device is unlocked.
 
-**Import weight history from JSON** supports Pillo 0.6.27 and 0.6.20. Open **Weight > Add record**, select the profile, and tap **Import weights JSON** above **Skip** in the weight-entry step. Choose kilograms or pounds (kilograms is the default), select an SWT JSON backup, review its date range, and tap **Import**. The importer preserves each epoch-millisecond date as Pillo's epoch-second recording time, converts kilograms to Pillo's internal pounds, and adds ordinary extra weight records. Existing records stay unchanged; entries with the same recording time and weight in that profile are skipped. The import runs locally and does not upload the file.
+**Import weight history from JSON** supports Pillo 0.6.31, 0.6.30, 0.6.27 and 0.6.20. Open **Weight > Add record**, select the profile, and tap **Import weights JSON** above **Skip** in the weight-entry step. Choose kilograms or pounds (kilograms is the default), select an SWT JSON backup, review its date range, and tap **Import**. The importer preserves each epoch-millisecond date as Pillo's epoch-second recording time, converts kilograms to Pillo's internal pounds, and adds ordinary extra weight records. Existing records stay unchanged; entries with the same recording time and weight in that profile are skipped. The import runs locally and does not upload the file.
 
-**Local backup and restore** supports Pillo 0.6.27 and 0.6.20. Open **Settings > Backup and restore > Local file** to export Pillo's database, settings and app-managed files to a `.pillo-backup.zip`, or restore a previously exported file without Google sign-in. Restore replaces current data, saves a recovery copy, and restarts Pillo. On 0.6.27, original 0.6.20 local backups are upgraded with the app's native database migrations before confirmation; no manual archive changes are required. The existing Google flow is available through **Google backup**. See [local backup details](docs/PilloLocalBackup.md) for included data, format limits and device-bound credential limitations.
+**Local backup and restore** supports Pillo 0.6.31, 0.6.30, 0.6.27 and 0.6.20. Open **Settings > Backup and restore > Local file** to export Pillo's database, settings and app-managed files to a `.pillo-backup.zip`, or restore a previously exported file without Google sign-in. Restore replaces current data, saves a recovery copy, and restarts Pillo. On 0.6.27, original 0.6.20 local backups are upgraded with the app's native database migrations before confirmation; no manual archive changes are required. The existing Google flow is available through **Google backup**. See [local backup details](docs/PilloLocalBackup.md) for included data, format limits and device-bound credential limitations.
 
-**Weight change summaries** supports Pillo 0.6.27 and 0.6.20. Adds **Total** beside **Latest** for signed weight change across the selected records, makes **All** the default filter, and replaces **Avg** with a tappable **Since** date comparison (**Last since** on 0.6.20). Choose a date to compare the first weight recorded on or after it with the latest weight; the selected date is saved locally. **Last 30 days / Last 15 days / Change** appear between the comparison row and the graph. Negative values mean weight lost, positive values mean weight gained, and insufficient data shows **—**. See [weight summary details](docs/PilloWeightSummary.md) for calculation periods and signs.
+**Weight change summaries** supports Pillo 0.6.31, 0.6.30, 0.6.27 and 0.6.20. Adds **Total** beside **Latest** for signed weight change across the selected records, makes **All** the default filter, and replaces **Avg** with a tappable **Since** date comparison (**Last since** on 0.6.20). Choose a date to compare the first weight recorded on or after it with the latest weight; the selected date is saved locally. **Last 30 days / Last 15 days / Change** appear between the comparison row and the graph. Negative values mean weight lost, positive values mean weight gained, and insufficient data shows **—**. See [weight summary details](docs/PilloWeightSummary.md) for calculation periods and signs.
 
 <img src="images/PilloWeightSummary.png" width="400" alt="Pillo weight chart with signed total, selectable comparison date, and 30-day and 15-day changes">
 
-**Weight in Progress** supports Pillo 0.6.27 and 0.6.20. Adds the native Weight graph and dated record list below the existing Progress calendar/cards in the same scrolling page. Includes **Weight change summaries** automatically, retaining its filters and comparisons while keeping the original Weight screen available. Uses the resolved native profile for both chart and records; the populated graph and summaries were verified on an emulator, including tab re-entry and cold restart. See [Weight in Progress details](docs/PilloProgressWeight.md).
+**Weight in Progress** supports Pillo 0.6.31, 0.6.30, 0.6.27 and 0.6.20. Adds the native Weight graph and dated record list below the existing Progress calendar/cards in the same scrolling page. Includes **Weight change summaries** automatically, retaining its filters and comparisons while keeping the original Weight screen available. Uses the resolved native profile for both chart and records; the populated graph and summaries were verified on an emulator, including tab re-entry and cold restart. See [Weight in Progress details](docs/PilloProgressWeight.md).
 
 
-**Premium and ad-free** supports only Pillo 0.6.27. Select **Pillo - Premium and ad-free** instead of the external **Unlock Premium** patch, whose fingerprint no longer matches this app version. See [0.6.27 compatibility and restore notes](docs/Pillo627.md).
+**Premium and ad-free** supports Pillo 0.6.31, 0.6.30 and 0.6.27. Select **Pillo - Premium and ad-free** instead of the external **Unlock Premium** patch, whose fingerprint no longer matches this app version. See [0.6.31 compatibility and restore notes](docs/Pillo631.md).
 
 The premium patch also prevents subscription refreshes from resetting the notification settings. If **mark as taken** was already disabled by an earlier build, enable it again after applying the updated premium patch. Your choice to disable it remains respected.
 
 **🎯 Supported versions:**
 
-| 0.6.30 | 0.6.27 |
-| :---: | :---: |
+| 0.6.31 | 0.6.30 | 0.6.27 |
+| :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Pillo - Export weight history to JSON](#pillo-export-weight-history-to-json) | Adds an Export weights button to Pillo's Weight > Add record screen that saves the selected profile's weight history to a JSON file ({"weights":[{"date":<epoch ms>,"weight":<kg>}]}), the format the Simple Weight Tracker importer reads. Epoch seconds and pounds are converted to epoch milliseconds and kilograms. For Pillo 0.6.30 and 0.6.27. |  |
+| [Pillo - Export weight history to JSON](#pillo-export-weight-history-to-json) | Adds an Export weights button to Pillo's Weight > Add record screen that saves the selected profile's weight history to a JSON file ({"weights":[{"date":<epoch ms>,"weight":<kg>}]}), the format the Simple Weight Tracker importer reads. Epoch seconds and pounds are converted to epoch milliseconds and kilograms. For Pillo 0.6.31, 0.6.30, 0.6.27. |  |
+| [Pillo - Export weight history to JSON (Experimental, any version)](#pillo-export-weight-history-to-json-experimental-any-version) | Adds an Export weights button to Pillo's Weight > Add record screen that saves the selected profile's weight history to a JSON file ({"weights":[{"date":<epoch ms>,"weight":<kg>}]}), the format the Simple Weight Tracker importer reads. Epoch seconds and pounds are converted to epoch milliseconds and kilograms. No version restriction: every app contract is resolved from the selected APK, and a release whose layout cannot be resolved is rejected unchanged. Select either this or the regular patch, not both. |  |
 | [Pillo - Hybrid Lock-Screen Notifications](docs/Pillo627.md) | Use fullscreen alarms while the phone is locked and banner notifications while it is unlocked. Select Pillo's Banner/Light notification mode. |  |
+| [Pillo - Hybrid Lock-Screen Notifications (Experimental, any version)](#pillo-hybrid-lock-screen-notifications-experimental-any-version) | Use fullscreen alarms while the phone is locked and banner notifications while it is unlocked. Select Pillo's Banner/Light notification mode. No version restriction: every app contract is resolved from the selected APK, and a release whose layout cannot be resolved is rejected unchanged. Select either this or the regular patch, not both. |  |
 | [Pillo - Import weight history from JSON](docs/PilloWeightImport.md) | Adds a native Import weights JSON button above Skip in Weight > Add record. Imports SWT backup weights with their dates into the selected profile, with kg/lb selection and duplicate skipping. |  |
+| [Pillo - Import weight history from JSON (Experimental, any version)](#pillo-import-weight-history-from-json-experimental-any-version) | Adds a native Import weights JSON button above Skip in Weight > Add record. Imports SWT backup weights with their dates into the selected profile, with kg/lb selection and duplicate skipping. No version restriction: every app contract is resolved from the selected APK, and a release whose layout cannot be resolved is rejected unchanged. Select either this or the regular patch, not both. |  |
 | [Pillo - Local backup and restore](docs/PilloLocalBackup.md) | Adds local-file export and restore of Pillo's database, settings and app-managed files, without Google sign-in. Restore replaces current data, keeps a recovery backup and restarts Pillo. |  |
-| [Pillo - Premium and ad-free](docs/Pillo627.md) | Enables premium and ad-free state through Pillo's native subscription setters. For 0.6.30 and 0.6.27; select instead of an external Unlock Premium patch. |  |
+| [Pillo - Local backup and restore (Experimental, any version)](#pillo-local-backup-and-restore-experimental-any-version) | Adds local-file export and restore of Pillo's database, settings and app-managed files, without Google sign-in. Restore replaces current data, keeps a recovery backup and restarts Pillo. No version restriction: every app contract is resolved from the selected APK, and a release whose layout cannot be resolved is rejected unchanged. Select either this or the regular patch, not both. |  |
+| [Pillo - Premium and ad-free](docs/Pillo627.md) | Enables premium and ad-free state through Pillo's native subscription setters. Select only one variant. |  |
+| [Pillo - Premium and ad-free (Experimental, any version)](#pillo-premium-and-ad-free-experimental-any-version) | Enables premium and ad-free state through Pillo's native subscription setters. Select only one variant. No version restriction; requires a unique match for the native subscription layout. |  |
 | [Pillo - Weight change summaries](docs/PilloWeightSummary.md) | Adds signed Total weight change, an All default filter, a selectable comparison date, and Last 30 days / Last 15 days / Change summaries using full profile history. |  |
+| [Pillo - Weight change summaries (Experimental, any version)](#pillo-weight-change-summaries-experimental-any-version) | Adds signed Total weight change, an All default filter, a selectable comparison date, and Last 30 days / Last 15 days / Change summaries using full profile history. No version restriction: every app contract is resolved from the selected APK, and a release whose layout cannot be resolved is rejected unchanged. Select either this or the regular patch, not both. |  |
 | [Pillo - Weight in Progress](docs/PilloProgressWeight.md) | Shows the native weight graph, weight-change summaries and dated record list below the existing Progress calendar. Includes Weight change summaries. |  |
+| [Pillo - Weight in Progress (Experimental, any version)](#pillo-weight-in-progress-experimental-any-version) | Shows the native weight graph, weight-change summaries and dated record list below the existing Progress calendar. Includes Weight change summaries. No version restriction: every app contract is resolved from the selected APK, and a release whose layout cannot be resolved is rejected unchanged. Select either this or the regular patch, not both. |  |
 
 </details>
 
 <details>
-<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
+<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -272,6 +279,7 @@ The premium patch also prevents subscription refreshes from resetting the notifi
 |----------|----------------|-----------|
 | [Reddit - Content filters (Experimental)](#reddit-content-filters-experimental) | Adds keyword and per-community flair filters under Morphe > Filters. Home-feed flair filtering requires Show flairs in home feed, which is installed automatically. |  |
 | [Reddit - Show flairs in home feed (Experimental)](#reddit-show-flairs-in-home-feed-experimental) | Shows native post flair badges below titles in the home feed, including cached and joined-community posts. Controlled by Morphe > Layout. |  |
+| [Reddit - Show hidden profile activity (Experimental)](#reddit-show-hidden-profile-activity-experimental) | Shows the posts and comments of users who hid them, inside the profile's own Posts and Comments tabs, using Reddit's search with your account. Removed and some mature content may be missing. Controlled by Morphe > Feed (Layout before Morphe Patches 2.6.0). |  |
 | [Reddit - Start as guest](#reddit-start-as-guest) | Skips the forced startup login screen using Reddit's native browse-logged-out action. Login remains available from the account menu. Already included upstream in Morphe Patches PR #3109: https://github.com/MorpheApp/morphe-patches/pull/3109 |  |
 
 </details>
@@ -348,8 +356,8 @@ The generated bundle is written to `patches/build/libs/patches-<version>.mpp`. `
 | NuvioTV | `com.nuvio.tv` | `1.1.0-beta.8` | Android TV launcher channels; Finale dates in library and collections; Keep airing series in Upcoming; Merge tracking progress; Preload streams for next episode; Preload streams in Continue Watching; Preload streams on detail page; Remaining episodes in Continue Watching; Upcoming movie dates in library and collections; Side-by-side installation |
 | Reddit | `com.reddit.frontpage` | `2026.47.0`, `2026.37.0` | Content filters (Experimental) and Show flairs in home feed (Experimental) on 2026.47.0; Start as guest on 2026.37.0 |
 | Peafowl Theme Maker for EMUI | `h7.hamzio.emuithemeotg` | `GMS_27.5.1` | Unlock Theme Ownership (Experimental) |
-| Pillo | `xyz.rtrvr.pillo` | `0.6.27`, `0.6.20`, `0.6.19` | Hybrid Lock-Screen Notifications |
-| Pillo | `xyz.rtrvr.pillo` | `0.6.27`, `0.6.20` | Import weight history from JSON; Local backup and restore; Weight change summaries; Weight in Progress |
-| Pillo | `xyz.rtrvr.pillo` | `0.6.27` | Premium and ad-free |
+| Pillo | `xyz.rtrvr.pillo` | `0.6.31`, `0.6.30`, `0.6.27`, `0.6.20`, `0.6.19` | Hybrid Lock-Screen Notifications |
+| Pillo | `xyz.rtrvr.pillo` | `0.6.31`, `0.6.30`, `0.6.27`, `0.6.20` | Import weight history from JSON; Local backup and restore; Weight change summaries; Weight in Progress |
+| Pillo | `xyz.rtrvr.pillo` | `0.6.31`, `0.6.30`, `0.6.27` | Export weight history to JSON; Premium and ad-free |
 
 See [AI_Guide.md](AI_Guide.md) for implementation details and device-testing notes.

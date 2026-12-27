@@ -17,7 +17,8 @@ are discovery hints. Recheck `E:\Morphe\OriginalApps` before choosing a target.
 | `.inspect-monet-1.1.2` | Monet 1.1.2 contracts and reusable port tools (type map, liveness, reaching definitions, alignment); start with `notes.md`. |
 | `.inspect-monet-1.1.1` | Monet 1.1.1 contracts and startup investigation. |
 | `.inspect-monet-1.1.0`, `.inspect-monet-1.0.97` | Historical Monet contracts, picker investigation, reports. |
-| **`.inspect-pillo-630`** | Pillo 0.6.30 (APKCube) base, root DEX and arm64/en/xxxhdpi splits; target of `verifyPillo630Bundle`. |
+| **`.inspect-pillo-631`** | Pillo 0.6.31 (current original) base and DEX; target of `verifyPillo631Bundle`. |
+| `.inspect-pillo-630` | Pillo 0.6.30 (APKCube) base, root DEX and arm64/en/xxxhdpi splits; target of `verifyPillo630Bundle`. |
 | **`.inspect-pillo-627-play`** | Authoritative Pillo 0.6.27 Google Play base and DEX fixtures. |
 | `.inspect-pillo-627` | APKPure-era Pillo notes and comparison tools; dumps archived. |
 | `.inspect-pillo-620` | Historical Pillo fixtures used by existing Gradle tasks. |

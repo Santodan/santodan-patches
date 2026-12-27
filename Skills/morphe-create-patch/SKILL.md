@@ -31,7 +31,7 @@ section (`rg -n '^##' AI_Guide.md`) and its newest doc in `docs/`.
   `NuvioAiringSeriesPatch.instructions`, `NuvioAnchors.parameter`,
   `NuvioRemainingEpisodesPatch.parameterStart`, `NuvioIntroDbPatch.require`,
   and for Pillo the `Pillo627Contracts` validate-then-mutate pattern (0.6.27 descriptors,
-  translated for 0.6.30 by `Pillo627.t`).
+  translated for 0.6.31/0.6.30 by `Pillo627.t`).
 
 ## Rules
 

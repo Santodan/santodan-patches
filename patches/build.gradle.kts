@@ -664,6 +664,27 @@ tasks {
             file("${layout.buildDirectory.get()}/libs/patches-${project.version}.mpp").absolutePath,
             file("${layout.buildDirectory.get()}/verification/pillo-627").absolutePath)
     }
+    register<JavaExec>("verifyPilloAnyVersion") {
+        dependsOn("testClasses")
+        classpath = sourceSets["test"].runtimeClasspath + files(androidTestJar)
+        mainClass.set("santodan.patches.VerifyPilloAnyVersion")
+        maxHeapSize = "6g"
+        val evidence = "../../Skills/inspection-evidence"
+        args(file("../extensions").absolutePath,
+            "0.6.20", file("$evidence/.inspect-pillo-620/xyz.rtrvr.pillo.apk").absolutePath,
+            "0.6.27", file("$evidence/.inspect-pillo-627-play/base.apk").absolutePath,
+            "0.6.30", file("$evidence/.inspect-pillo-630/base.apk").absolutePath,
+            "0.6.31", file("$evidence/.inspect-pillo-631/xyz.rtrvr.pillo.apk").absolutePath)
+    }
+    register<JavaExec>("verifyPillo631Bundle") {
+        dependsOn("testClasses", "buildAndroid")
+        classpath = sourceSets["test"].runtimeClasspath + files(androidTestJar)
+        mainClass.set("santodan.patches.VerifyPillo627BundleKt")
+        maxHeapSize = "4g"
+        args(file("../../Skills/inspection-evidence/.inspect-pillo-631/xyz.rtrvr.pillo.apk").absolutePath,
+            file("${layout.buildDirectory.get()}/libs/patches-${project.version}.mpp").absolutePath,
+            file("${layout.buildDirectory.get()}/verification/pillo-631").absolutePath, "0.6.31")
+    }
     register<JavaExec>("verifyPillo630Bundle") {
         dependsOn("testClasses", "buildAndroid")
         classpath = sourceSets["test"].runtimeClasspath + files(androidTestJar)

@@ -1416,6 +1416,33 @@
       "options": []
     },
     {
+      "name": "Reddit - Show hidden profile activity (Experimental)",
+      "description": "Shows the posts and comments of users who hid them, inside the profile's own Posts and Comments tabs, using Reddit's search with your account. Removed and some mature content may be missing. Controlled by Morphe > Feed (Layout before Morphe Patches 2.6.0).",
+      "default": false,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.reddit.frontpage",
+          "name": "Reddit",
+          "description": null,
+          "apkFileType": "APK",
+          "formFactor": "MOBILE",
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Reddit - Start as guest",
       "description": "Skips the forced startup login screen using Reddit's native browse-logged-out action. Login remains available from the account menu. Already included upstream in Morphe Patches PR #3109: https://github.com/MorpheApp/morphe-patches/pull/3109",
       "default": false,

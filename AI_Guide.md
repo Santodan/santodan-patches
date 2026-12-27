@@ -917,6 +917,9 @@ reviewed DEX contract and focused scheduler/guard verification tasks.
 
 ## Reddit 2026.47.0 (filters and flairs) / 2026.37.0 (guest)
 
+[Reddit - Show hidden profile activity (Experimental)](docs/RedditHiddenActivity.md) targets
+**2026.52.0**, is switched under **Morphe > Feed** and is verified by `verifyRedditHiddenActivity`.
+
 Three patches target package `com.reddit.frontpage`:
 
 1. **Reddit - Content filters (Experimental)** adds keyword and per-community flair

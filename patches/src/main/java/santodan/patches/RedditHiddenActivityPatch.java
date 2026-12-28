@@ -138,11 +138,15 @@ public final class RedditHiddenActivityPatch {
 
     /** Makes Morphe show the category, and adds the switch to it. */
     static void addSetting(MutableMethod status, MutableMethod preferences) {
+        addSetting(status, preferences, EXTENSION);
+    }
+
+    static void addSetting(MutableMethod status, MutableMethod preferences, String extension) {
         status.getImplementation().addInstruction(0, new BuilderInstruction11n(Opcode.CONST_4, 0, 1));
         status.getImplementation().addInstruction(1, new BuilderInstruction11x(Opcode.RETURN, 0));
         preferences.getImplementation().addInstruction(0, new BuilderInstruction3rc(Opcode.INVOKE_STATIC_RANGE,
             preferences.getImplementation().getRegisterCount() - 2, 2,
-            new ImmutableMethodReference(EXTENSION, "addSetting",
+            new ImmutableMethodReference(extension, "addSetting",
                 Arrays.asList("Ljava/lang/Object;", "Landroid/content/Context;"), "V")));
     }
 

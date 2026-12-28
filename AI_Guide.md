@@ -1186,3 +1186,9 @@ alongside `:patches:buildAndroid :patches:generatePatchesList`. Host application
 and IL reload are verified. The user reported that the patched app appears to
 work on device; individual premium gates and purchase/restore behavior have not
 all been verified. Do not extend older versions or claim all premium gates are covered.
+
+### Reddit - Show comments from users who blocked you
+
+`RedditBlockedCommentsPatch` with the `reddit-blocked` extension, 2026.52.0 only. See
+[docs/RedditBlockedComments.md](docs/RedditBlockedComments.md) for the lookup routes, hooks and limits, and run
+`verifyRedditBlockedComments` after changing them. Confirmed on a phone on 2026-12-28.

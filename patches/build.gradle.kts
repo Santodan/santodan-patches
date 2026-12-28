@@ -873,6 +873,13 @@ tasks {
         args(fileTree("../../Skills/inspection-evidence/reddit-2026.52.0") { include("classes*.dex") }.files.sorted().map { it.absolutePath })
     }
 
+    register<JavaExec>("verifyRedditBlockedComments") {
+        dependsOn("testClasses")
+        classpath = sourceSets["test"].runtimeClasspath
+        mainClass.set("santodan.patches.VerifyRedditBlockedComments")
+        args(fileTree("../../Skills/inspection-evidence/reddit-2026.52.0") { include("classes*.dex") }.files.sorted().map { it.absolutePath })
+    }
+
     register<JavaExec>("verifyRedditGuestMode") {
         dependsOn("testClasses")
         classpath = sourceSets["test"].runtimeClasspath

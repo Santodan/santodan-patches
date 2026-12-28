@@ -1629,6 +1629,33 @@
       "options": []
     },
     {
+      "name": "Reddit - Show comments from users who blocked you",
+      "description": "Experimental. When a comment looks deleted, it is looked up again as a logged-out visitor. If it is still there, its author and text are shown with a \"Blocked you\" label, either right away or after tapping a button (a setting). You still cannot reply to that user. Loads them from reddit.com without your login, using the public embed page or a hidden browser. Controlled by Morphe > Feed (Layout before Morphe Patches 2.6.0).",
+      "default": false,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.reddit.frontpage",
+          "name": "Reddit",
+          "description": null,
+          "apkFileType": "APK",
+          "formFactor": "MOBILE",
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Reddit - Show flairs in home feed (Experimental)",
       "description": "Shows native post flair badges below titles in the home feed, including cached and joined-community posts. Controlled by Morphe > Layout.",
       "default": false,

@@ -48,6 +48,8 @@ public final class RedditHiddenActivity {
     private static final String PREFERENCES = "santodan_hidden_activity";
     /** On by default: selecting the patch is already a choice. */
     private static final String ENABLED = "show_hidden_activity";
+    /** Keeps Reddit's "posts hidden" notice above the results, so a hidden profile can still be told apart. */
+    private static final String NOTICE = "show_hidden_notice";
 
     private static volatile Object mapperProvider;
     private static volatile Object searchProvider;
@@ -62,14 +64,23 @@ public final class RedditHiddenActivity {
         if (!(category instanceof PreferenceCategory) || context == null) return;
         PreferenceCategory section = (PreferenceCategory) category;
         if (section.findPreference(ENABLED) != null) return;
+        addSwitch(section, context, ENABLED, "Show hidden profile activity",
+            "Fill hidden Posts and Comments tabs using Reddit search.");
+        addSwitch(section, context, NOTICE, "Say when a profile is hidden",
+            "Keep Reddit's hidden notice above the recovered posts and comments.");
+    }
+
+    @SuppressWarnings("deprecation")
+    private static void addSwitch(PreferenceCategory section, Context context, String key, String title,
+                                  String summary) {
         SwitchPreference preference = new SwitchPreference(context);
-        preference.setKey(ENABLED);
+        preference.setKey(key);
         preference.setPersistent(false);
-        preference.setTitle("Show hidden profile activity");
-        preference.setSummary("Fill hidden Posts and Comments tabs using Reddit search.");
-        preference.setChecked(preferences(context).getBoolean(ENABLED, true));
+        preference.setTitle(title);
+        preference.setSummary(summary);
+        preference.setChecked(preferences(context).getBoolean(key, true));
         preference.setOnPreferenceChangeListener((ignored, value) -> {
-            preferences(context).edit().putBoolean(ENABLED, (Boolean) value).apply();
+            preferences(context).edit().putBoolean(key, (Boolean) value).apply();
             return true;
         });
         section.addPreference(preference);
@@ -79,11 +90,12 @@ public final class RedditHiddenActivity {
         return context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE);
     }
 
-    private static boolean enabled() {
+    /** Both switches are on until turned off. */
+    private static boolean enabled(String key) {
         try {
             Object application = Class.forName("android.app.ActivityThread")
                 .getMethod("currentApplication").invoke(null);
-            return preferences((Context) application).getBoolean(ENABLED, true);
+            return preferences((Context) application).getBoolean(key, true);
         } catch (Throwable error) {
             Log.w(TAG, "Could not read the setting", error);
             return true;
@@ -125,7 +137,7 @@ public final class RedditHiddenActivity {
 
         // A list that is already showing search results keeps paging after the switch is turned off.
         boolean ourPage = key instanceof String && ((String) key).startsWith(KEY);
-        if (!ourPage && !enabled()) return null;
+        if (!ourPage && !enabled(ENABLED)) return null;
 
         Completion completion = new Completion(continuation);
         if (ourPage) {
@@ -213,9 +225,15 @@ public final class RedditHiddenActivity {
                         List<?> found = (List<?>) field(results, "a");
                         Log.i(TAG, (posts ? "Posts" : "Comments") + " found: " + found.size() + (key == null ? ", last page" : ", more available"));
                         // An empty first page keeps Reddit's banner.
-                        if (found.isEmpty() && fallback != null) completion.finish(fallback);
-                        else if (posts) posts(found, key, context, template, failed, completion);
-                        else completion.finish(page(comments(found), key, template));
+                        if (found.isEmpty() && fallback != null) {
+                            completion.finish(fallback);
+                            return;
+                        }
+                        // Only the first page has a fallback, so the notice appears once, at the top.
+                        List<?> notice = fallback != null && enabled(NOTICE)
+                            ? notice((List<?>) field(fallback, "a")) : Collections.emptyList();
+                        if (posts) posts(found, key, context, template, notice, failed, completion);
+                        else completion.finish(page(below(notice, comments(found)), key, template));
                     } catch (Throwable error) {
                         Log.w(TAG, "Could not show the search results", error);
                         failed.done(null);
@@ -228,8 +246,8 @@ public final class RedditHiddenActivity {
     }
 
     /** Turns search hits into the same post cards other feeds use. */
-    private static void posts(List<?> found, String key, Object context, Object template, Callback failed,
-                              Completion completion) throws Exception {
+    private static void posts(List<?> found, String key, Object context, Object template, List<?> notice,
+                              Callback failed, Completion completion) throws Exception {
         List<Object> links = new ArrayList<>();
         for (Object hit : found) {
             Object post = find(hit, "com.reddit.domain.model.SearchPost", 3);
@@ -241,12 +259,26 @@ public final class RedditHiddenActivity {
         suspend(MAPPER_STATE, mapper, context, map, new Object[] {links, layout, null}, value -> {
             try {
                 if (!(value instanceof List)) failed.done(null);
-                else completion.finish(page((List<?>) value, key, template));
+                else completion.finish(page(below(notice, (List<?>) value), key, template));
             } catch (Throwable error) {
                 Log.w(TAG, "Could not build the post cards", error);
                 failed.done(null);
             }
         });
+    }
+
+    /** Reddit's own banner elements from a page. */
+    static List<Object> notice(List<?> elements) {
+        List<Object> notice = new ArrayList<>();
+        for (Object element : elements)
+            if (element != null && "hg80".equals(element.getClass().getName())) notice.add(element);
+        return notice;
+    }
+
+    private static List<Object> below(List<?> notice, List<?> results) {
+        List<Object> elements = new ArrayList<Object>(notice);
+        elements.addAll(results);
+        return elements;
     }
 
     private static List<Object> comments(List<?> found) throws Exception {

@@ -52,6 +52,8 @@ after a fix.
   (XAPK extraction, DEX-level checks); retained GMS_27.5.2 regression:
   `verifyPeafowl2752`, `verifyPeafowlSignature2752`.
 - Fylo 3.3: `verifyFylo`, `verifyFyloBundle`, `verifyFyloApk`. TFD: `verifyFirstDescendant*`.
+- Simple Weight Tracker 4.3.1: `verifySwtAnyVersion`. The premium patch has no verify task;
+  apply the bundle and re-read the patched DEX.
 - Release: `verifyAndroidBundle`. `verifyMorpheDesktopImport` uses the newest
   `E:\Morphe\morphe-desktop-*-all.jar` (logged as `Morphe Desktop JAR: ...`);
   `-PmorpheDesktopJar=<jar>` overrides it. Report the Desktop version used.

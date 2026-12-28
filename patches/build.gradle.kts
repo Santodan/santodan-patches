@@ -982,6 +982,15 @@ tasks {
             .map { (version, folder) -> "$version=" + file("../../Skills/inspection-evidence/$folder").absolutePath })
     }
 
+    register<JavaExec>("verifySwtAnyVersion") {
+        dependsOn("testClasses")
+        classpath = sourceSets["test"].runtimeClasspath
+        mainClass.set("santodan.patches.VerifyAnyVersionNames")
+        maxHeapSize = "2g"
+        args("swt")
+        args("4.3.1=" + file("../../OriginalApps/Simple_Weight_Tracker-4.3.1-arm64.xapk").absolutePath)
+    }
+
     register<JavaExec>("verifyRedditAnyVersion") {
         dependsOn("testClasses", ":extensions:reddit-filter:compileReleaseJavaWithJavac")
         classpath = sourceSets["test"].runtimeClasspath + files(androidTestJar,

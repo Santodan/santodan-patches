@@ -34,6 +34,7 @@ are discovery hints. Recheck `E:\Morphe\OriginalApps` before choosing a target.
 | `.inspect-first-descendant-runtime` | Runtime reports, logs, screenshots, installed APK evidence. |
 | **`.inspect-fylo-3.3`** | Fylo 3.3 (current original, `.xapk`) base/split APKs, DEX, billing evidence and contract notes. |
 | `.inspect-fylo-2.9` | Fylo 2.9 original DEX, billing evidence, exact/experimental APK audits (retained). |
+| `.inspect-swt-4.3.1` | Simple Weight Tracker 4.3.1 (current original) DEX, used for the import port. |
 | `.inspect-reddit` | Reddit 2026.37.0 DEX fixtures used by `verifyRedditGuestMode37` (retained guest target). |
 | **`reddit-2026.52.0`** | Reddit 2026.52.0 (current original) DEX, used by `verifyRedditContentFilter` and `verifyRedditGuestMode`. |
 | `reddit-2026.47.0` | Reddit 2026.47.0 (2647001) base APK and DEX from `OriginalApps`, previous content filter and home flair target. |

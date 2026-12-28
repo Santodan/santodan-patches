@@ -1869,7 +1869,7 @@
     },
     {
       "name": "Simple Weight Tracker - Import weights from JSON",
-      "description": "Adds an Import weights button to the Records screen that reads a weights JSON ({\"weights\":[{\"date\":<epoch ms>,\"weight\":<kg>}]}) and inserts the records into Simple Weight Tracker, skipping timestamps that already exist. Verified bytecode target: Simple Weight Tracker 4.0.0.",
+      "description": "Adds an Import weights button to the Records screen that reads a weights JSON ({\"weights\":[{\"date\":<epoch ms>,\"weight\":<kg>}]}) and inserts the records into Simple Weight Tracker, skipping timestamps that already exist. Verified bytecode targets: Simple Weight Tracker 4.3.1 and 4.0.0.",
       "default": false,
       "dependencies": [],
       "compatiblePackages": [
@@ -1882,6 +1882,13 @@
           "appIconColor": null,
           "signatures": null,
           "targets": [
+            {
+              "version": "4.3.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
             {
               "version": "4.0.0",
               "versionCodes": null,
@@ -1895,8 +1902,8 @@
       "options": []
     },
     {
-      "name": "Simple Weight Tracker - Unlock premium",
-      "description": "Unlock Simple Weight Tracker premium features locally and remove the purchase prompts by forcing the native entitlement gates to report an active subscription. Verified bytecode target: Simple Weight Tracker 4.0.0. Native billing and cache paths are left intact.",
+      "name": "Simple Weight Tracker - Import weights from JSON (Experimental, any version)",
+      "description": "Adds an Import weights button to the Records screen that reads a weights JSON ({\"weights\":[{\"date\":<epoch ms>,\"weight\":<kg>}]}) and inserts the records into Simple Weight Tracker, skipping timestamps that already exist. Works out the app's database names from the APK, so it is not tied to a version. Stops without changing the app if they cannot be identified. Use it only when the regular patch does not list your version, never together with it.",
       "default": false,
       "dependencies": [],
       "compatiblePackages": [
@@ -1910,9 +1917,70 @@
           "signatures": null,
           "targets": [
             {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Simple Weight Tracker - Unlock premium",
+      "description": "Unlock Simple Weight Tracker premium features locally and remove the purchase prompts by forcing the native entitlement gates to report an active subscription. Native billing and cache paths are left intact. Verified on 4.3.1 and 4.0.0.",
+      "default": false,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.gmail.makasewicz.maciej",
+          "name": "Simple Weight Tracker",
+          "description": null,
+          "apkFileType": "XAPK",
+          "formFactor": "MOBILE",
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": "4.3.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "4.0.0",
               "versionCodes": null,
               "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Simple Weight Tracker - Unlock premium (Experimental, any version)",
+      "description": "Unlock Simple Weight Tracker premium features locally and remove the purchase prompts by forcing the native entitlement gates to report an active subscription. Native billing and cache paths are left intact. No version restriction; requires a unique match for both gates.",
+      "default": false,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.gmail.makasewicz.maciej",
+          "name": "Simple Weight Tracker",
+          "description": null,
+          "apkFileType": "XAPK",
+          "formFactor": "MOBILE",
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
               "minSdk": 29,
               "description": null
             }

@@ -14,7 +14,7 @@ https://github.com/Santodan/santodan-patches
 ## Patches
 
 <!-- PATCHES_START -->
-> **[v0.24.0](https://github.com/Santodan/santodan-patches/releases/tag/v0.24.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;60 patches total
+> **[v0.24.0](https://github.com/Santodan/santodan-patches/releases/tag/v0.24.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;62 patches total
 <details>
 <summary>📦 Car Scanner ELM OBD2&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -290,18 +290,20 @@ The premium patch also prevents subscription refreshes from resetting the notifi
 </details>
 
 <details>
-<summary>📦 Simple Weight Tracker&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<summary>📦 Simple Weight Tracker&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
 <br>
 
 **🎯 Supported versions:**
 
-| 4.0.0 |
-| :---: |
+| 4.3.1 | 4.0.0 |
+| :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Simple Weight Tracker - Import weights from JSON](#simple-weight-tracker-import-weights-from-json) | Adds an Import weights button to the Records screen that reads a weights JSON ({"weights":[{"date":<epoch ms>,"weight":<kg>}]}) and inserts the records into Simple Weight Tracker, skipping timestamps that already exist. Verified bytecode target: Simple Weight Tracker 4.0.0. |  |
-| [Simple Weight Tracker - Unlock premium](#simple-weight-tracker-unlock-premium) | Unlock Simple Weight Tracker premium features locally and remove the purchase prompts by forcing the native entitlement gates to report an active subscription. Verified bytecode target: Simple Weight Tracker 4.0.0. Native billing and cache paths are left intact. |  |
+| [Simple Weight Tracker - Import weights from JSON](#simple-weight-tracker-import-weights-from-json) | Adds an Import weights button to the Records screen that reads a weights JSON ({"weights":[{"date":<epoch ms>,"weight":<kg>}]}) and inserts the records into Simple Weight Tracker, skipping timestamps that already exist. Verified bytecode targets: Simple Weight Tracker 4.3.1 and 4.0.0. |  |
+| [Simple Weight Tracker - Import weights from JSON (Experimental, any version)](#simple-weight-tracker-import-weights-from-json-experimental-any-version) | Adds an Import weights button to the Records screen that reads a weights JSON ({"weights":[{"date":<epoch ms>,"weight":<kg>}]}) and inserts the records into Simple Weight Tracker, skipping timestamps that already exist. Works out the app's database names from the APK, so it is not tied to a version. Stops without changing the app if they cannot be identified. Use it only when the regular patch does not list your version, never together with it. |  |
+| [Simple Weight Tracker - Unlock premium](#simple-weight-tracker-unlock-premium) | Unlock Simple Weight Tracker premium features locally and remove the purchase prompts by forcing the native entitlement gates to report an active subscription. Native billing and cache paths are left intact. Verified on 4.3.1 and 4.0.0. |  |
+| [Simple Weight Tracker - Unlock premium (Experimental, any version)](#simple-weight-tracker-unlock-premium-experimental-any-version) | Unlock Simple Weight Tracker premium features locally and remove the purchase prompts by forcing the native entitlement gates to report an active subscription. Native billing and cache paths are left intact. No version restriction; requires a unique match for both gates. |  |
 
 </details>
 
@@ -359,7 +361,7 @@ The generated bundle is written to `patches/build/libs/patches-<version>.mpp`. `
 | Car Scanner ELM OBD2 | `com.ovz.carscanner` | `2.2.64` (arm64), `2.2.52` (arm64), `2.2.42` (arm64 and x86_64), `2.2.21`, `2.1.50` | Premium status; unrestricted experimental alternative; settings/profile and ECU compatibility fixes |
 | MEO (Android TV) | `com.alticelabs.meo.androidtv` | `5.7.0` | Side-by-side installation; Spoof supported device |
 | NuvioTV | `com.nuvio.tv` | `1.1.0-beta.8` | Android TV launcher channels; Finale dates in library and collections; Keep airing series in Upcoming; Merge tracking progress; Preload streams for next episode; Preload streams in Continue Watching; Preload streams on detail page; Remaining episodes in Continue Watching; Upcoming movie dates in library and collections; Side-by-side installation |
-| Reddit | `com.reddit.frontpage` | `2026.47.0`, `2026.37.0` | Content filters (Experimental) and Show flairs in home feed (Experimental) on 2026.47.0; Start as guest on 2026.37.0 |
+| Reddit | `com.reddit.frontpage` | `2026.52.0`, `2026.37.0` | Content filters (Experimental) and Show flairs in home feed (Experimental) on 2026.52.0; Start as guest on 2026.52.0 and 2026.37.0 |
 | Peafowl Theme Maker for EMUI | `h7.hamzio.emuithemeotg` | `GMS_28.0.4`, `GMS_27.5.2`, `GMS_27.5.1` | Unlock Theme Ownership (Experimental) and Bypass Signature Verification (Experimental) on GMS_28.0.4 and GMS_27.5.2 |
 | Pillo | `xyz.rtrvr.pillo` | `0.6.31`, `0.6.30`, `0.6.27`, `0.6.20`, `0.6.19` | Hybrid Lock-Screen Notifications |
 | Pillo | `xyz.rtrvr.pillo` | `0.6.31`, `0.6.30`, `0.6.27`, `0.6.20` | Import weight history from JSON; Local backup and restore; Weight change summaries; Weight in Progress |

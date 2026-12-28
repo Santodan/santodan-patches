@@ -10,14 +10,24 @@ import java.io.*;
 import java.util.*;
 import java.util.zip.*;
 
-/** Runs the version-free Reddit guest resolver on real app versions. Args: guest, then label=path. */
+/** Runs the version-free SWT import and Reddit guest resolvers on real app versions. Args: swt|guest, then label=path. */
 public final class VerifyAnyVersionNames {
     public static void main(String[] args) throws Exception {
         for (String arg : Arrays.copyOfRange(args, 1, args.length)) {
             String label = arg.substring(0, arg.indexOf('='));
             Map<String, ClassDef> all = load(new File(arg.substring(arg.indexOf('=') + 1)));
-            guest(label, all);
+            if (args[0].equals("swt")) swt(label, all); else guest(label, all);
         }
+    }
+
+    private static void swt(String label, Map<String, ClassDef> all) {
+        String names = WeightTrackerImportPatch.resolve(new ArrayList<>(all.values()));
+        Map<String, String> reviewed = Map.of("4.3.1", "io.realm.f,o0,j,e,a,g0,N0,e,b", "4.0.0", "io.realm.f,q0,i,e,a,j0,K0,e,b");
+        require(names.equals(reviewed.get(label)), label + " resolved " + names);
+        List<ClassDef> withoutRealm = new ArrayList<>(all.values());
+        withoutRealm.removeIf(c -> c.getType().equals("Lio/realm/f;"));
+        rejects(() -> WeightTrackerImportPatch.resolve(withoutRealm));
+        System.out.println("PASS: Simple Weight Tracker " + label + " any-version names " + names);
     }
 
     private static void guest(String label, Map<String, ClassDef> all) {

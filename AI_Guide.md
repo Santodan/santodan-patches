@@ -67,9 +67,9 @@ refresh, `La5g;` NONE enum). The 3.3 original is in
 `verifyFyloApk`; retain all original Play configuration splits. Device behavior
 remains unverified.
 
-## Simple Weight Tracker 4.0.0
+## Simple Weight Tracker 4.3.1
 
-For `com.gmail.makasewicz.maciej` **4.0.0 / 392**, see
+For `com.gmail.makasewicz.maciej` **4.3.1 / 399** (4.0.0 / 392 support retained), see
 [WeightTracker400.md](docs/WeightTracker400.md). The **Simple Weight Tracker -
 Unlock premium** patch forces the two local entitlement gates to report an active
 subscription, so premium features unlock *and* the purchase prompts disappear.
@@ -85,9 +85,9 @@ immediately after each gate's `monitor-exit` (before its sole `return`, outside 
 try region) so the synchronized methods stay monitor-balanced. The `premium_cache`
 store, native billing and `h()` are preserved, so the patch creates no purchase
 record or server entitlement. Supplied as a `.xapk` split bundle (only the 32-bit
-`armeabi_v7a` native split is present). No repository verify task is wired yet;
+`armeabi_v7a` split came with 4.0.0; 4.3.1 is arm64). No premium verify task is wired yet;
 verified against the real input by applying the bundle and re-reading the patched
-DEX (both gates matched uniquely and return true, `h()` unchanged, already-patched
+DEX (on 4.3.1 and earlier 4.0.0: both gates matched uniquely and return true, `h()` unchanged; already-patched
 re-apply fails safe). Device behavior remains unverified.
 
 The **Simple Weight Tracker - Import weights from JSON** patch (see
@@ -98,10 +98,11 @@ otherwise lacks. It merges the `swt-weight-import` extension and injects
 picker. It reads the interchange JSON `{"weights":[{"date":<epoch ms>,"weight":<kg>}]}`
 (the same format the Pillo importer consumes) and writes native `Weight` records
 through the app's own Realm facade `Lio/realm/f;` by reflection, reusing the exact
-descriptors from the native save-weight handler `Le1/D;->e` (`q0`/`i`/`j0`/`e`/`a`,
-and `K0`+`e(String,Long)`+`b` for the exact-timestamp duplicate check), in one
+descriptors from the native save-weight handler `Le1/F;->b` on 4.3.1
+(`o0`/`j`/`g0`/`e`/`a`, and `N0`+`e(String,Long)`+`b` for the exact-timestamp duplicate check; 4.0.0 uses `Le1/D;->e` with
+`q0`/`i`/`j0`/`K0`), in one
 main-thread transaction. The patch validates every descriptor before injecting, is
-pinned to 4.0.0/XAPK, and fails safe if already installed. Built and statically
+pinned to 4.3.1 and 4.0.0 XAPKs, and fails safe if already installed. Built and statically
 verified (compile, descriptor validation, bundle apply, merged classes, injected
 hook, signed APK); the button/picker/Realm-write paths still need device testing.
 

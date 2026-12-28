@@ -978,35 +978,64 @@ Run `verifyRedditPostBatch` for offline fallback-response checks, including post
 flairs, both ID forms, malformed responses, and HTTP failures. Device checks must cover
 startup with home flairs enabled and keyword/community-flair filtering.
 
-## Peafowl Theme Maker GMS_27.5.2
+## Peafowl Theme Maker GMS_28.0.4
 
 **Peafowl - Unlock Theme Ownership (Experimental)** targets package
-`h7.hamzio.emuithemeotg` **GMS_27.5.2 / 126** (original
-`../OriginalApps/Peafowl+Theme+Maker+for+EMUI_GMS_27.5.2.xapk`; base plus
-`config.en`/`config.fr`/`config.mdpi` splits). GMS_27.5.1 support is retained, not extended. It routes theme initialization through Peafowl's existing
+`h7.hamzio.emuithemeotg` **GMS_28.0.4 / 132** (original
+`../OriginalApps/Peafowl+Theme+Maker+for+EMUI_GMS_28.0.4.xapk`; base plus
+`config.en`/`config.mdpi` splits). GMS_27.5.2 and GMS_27.5.1 support are retained, not extended. It routes theme initialization through Peafowl's existing
 local free-theme path, bypassing the RevenueCat ownership preflight without fabricating
 a purchase or modifying a server account. Server-protected downloads are not guaranteed.
 
 **Peafowl - Bypass Signature Verification (Experimental)** targets the same
-`GMS_27.5.2` package. `PeafowlApplication.onCreate` verifies the app's own signing
+`GMS_28.0.4` package. `PeafowlApplication.onCreate` verifies the app's own signing
 certificate at startup (SHA-256 of `signingInfo`/legacy `signatures` against a built-in
 list) and throws `SecurityException("Application signature verification failed.")` on a
 mismatch, so any Morphe-resigned build aborts before any UI. This is the app's own check,
 not Pairip's license/VM protection, so Nai64's "Pairip Bypass" and Morphe's "Spoof
-signature" do not remove it. The patch replaces that one terminal `throw` with an
-equal-width `return-void`: `super.onCreate()` and the whole verification body are kept, but
-a mismatch returns cleanly instead of crashing. It spoofs no certificate and changes no
-Pairip/license code. Enable it alongside the ownership patch to launch a resigned 27.5.2
-build. (GMS_27.5.1 did not enforce this launch check, so the patch targets 27.5.2 only.)
+signature" do not remove it. The two layouts need different edits:
+
+- **GMS_27.5.2:** the check is the last thing `onCreate` does, so the terminal `throw`
+  becomes an equal-width `return-void`.
+- **GMS_28.0.4:** the app's initialization (the `SharedPreferences` holders and RevenueCat)
+  runs only after a certificate matches. Turning the `throw` into `return-void` skips it,
+  and `GalleryActivity` then crashes with a null `SharedPreferences` in `AdsActivity`.
+  Instead, the two "mismatch, try the next certificate" `if-eqz` branches of the
+  verification loop become two `nop`s each, so execution always takes the success path.
+
+The matcher keys on the unique SecurityException pattern plus the direction of the
+`MessageDigest.isEqual` branch, and rejects any other shape. It spoofs no certificate and
+changes no Pairip/license code. Enable it alongside the ownership patch to launch a
+resigned build. (GMS_27.5.1 did not enforce this launch check, so the patch targets 28.0.4
+and 27.5.2.)
+
+**Peafowl - Premium Unlocked (RevenueCat)** targets the same `GMS_28.0.4`
+package. 28.0.4 inlines and obfuscates the RevenueCat SDK, so the premium state no longer
+has a readable name: the app-wide `isPro` flag is `sh4.h`, the configured/restore gates are
+`pg4.h`/`pg4.i`, the entitlement check is `jn2.h` (a `purchase_pro` map lookup stored into
+`sh4.h`), and the per-theme owned-sku check is a monitored `Set.contains` method of the
+`u51` theme-directory record. Nai64's universal **Unlock Premium** keys on the
+unobfuscated `com/revenuecat/purchases/` names, which no longer exist, so it stopped
+working on this build. The patch matches structurally: every `SGET_BOOLEAN` of `sh4.h`,
+`pg4.h` or `pg4.i` (56 reads across 27 classes) becomes `const/4 vA, 1`, padded to the
+original 21c width so try-block addresses stay valid; `pg4.g`, the transient
+restore-in-progress UI flag, is excluded. The sole writer of `sh4.h` is short-circuited to
+`sh4.h = true` before any RevenueCat call, and the owned-sku check's result move is
+replaced with `const/4, 1` at identical width so the monitored body's try region and the
+catch path that follows the return keep every address. The `s6` listener post may still be
+skipped when the products list is empty; the forced reads at every UI site are the source
+of truth. It replaces no purchase record and changes no server account.
 
 ## Apply and test
 
 1. Disable/remove the old `0.1.0` source, then import the generated `.mpp`
    under `patches/build/libs` as a local patch bundle in Morphe Desktop.
-2. Select the original Peafowl `GMS_27.5.2` XAPK and enable both the theme-ownership
-   patch and **Peafowl - Bypass Signature Verification (Experimental)** (the latter is
-   needed for the resigned build to start at all).
-3. If you also want the general Pro features, enable Nai64's **Unlock Premium**.
+2. Select the original Peafowl `GMS_28.0.4` XAPK and enable the theme-ownership
+   patch, **Peafowl - Bypass Signature Verification (Experimental)** (needed for the
+   resigned build to start at all) and **Peafowl - Premium Unlocked (RevenueCat)**.
+3. Nai64's universal **Unlock Premium** no longer works on 28.0.4: the SDK is obfuscated
+   and its `EntitlementInfo.isActive()` fingerprint has nothing to match. Use the
+   Peafowl premium patch instead; the ownership patch still covers the theme preflight.
 4. Build and sign the APK with Morphe, then install it using your usual process.
 5. Open a theme that previously showed `RE_ISOWNED`. Check the normal theme action,
    theme download/export/apply, and repeat after restarting the app.
@@ -1016,9 +1045,11 @@ original APK for each build; this patch deliberately rejects an already modified
 theme initialization. Preserve your current Morphe signing key if you want to update an
 installation signed with that key.
 
-Morphe should report `Applied: Peafowl - Unlock Theme Ownership (Experimental)`.
-The build logs `SantoDan: routed theme initialization through the existing free-theme path`.
-An unsupported layout raises an error instead of silently succeeding.
+Morphe should report the enabled Peafowl patches as applied.
+The build logs `SantoDan: routed theme initialization through the existing free-theme path`
+and, with the premium patch, `SantoDan: forced 56 premium reads, the RevenueCat entitlement
+writer and the owned-theme sku check`. An unsupported layout raises an error instead of
+silently succeeding.
 
 ## Build
 
@@ -1046,10 +1077,17 @@ ever executes. Version 0.1.1 replaces that strategy.
 The matcher now finds the theme initializer's `sku.equals("free")` decision, its
 paid-theme boolean, the RevenueCat offerings branch, and the alternative
 `Handler.post(Runnable)` free-theme setup. It requires exactly one matching layout
-in `ThemePreviewActivity`; the obfuscated method name is not hard-coded (`c0` in 27.5.2).
-GMS_27.5.2 hoists the free path's `const/4 v1, 0` Runnable selector above the
-`if-nez`; the matcher accepts that layout (requiring the hoisted register as the
-Runnable constructor's int argument) and the 27.5.1 in-branch layout.
+in `ThemePreviewActivity`; the obfuscated method name is not hard-coded (`c0` in 27.5.2,
+`Y` in 28.0.4). The count gate accepts the 97-instruction 27.5.x layouts and the
+118-instruction 28.0.4 layout. GMS_27.5.2 and GMS_28.0.4 hoist the free path's
+`const/4 vN, 0` Runnable selector above the `if-nez`; the matcher accepts that layout
+(requiring the hoisted register as the Runnable constructor's int argument) and the
+27.5.1 in-branch layout. The offerings branch is a disjunction: 27.5.x call
+`Purchases.getOfferings(ReceiveOfferingsCallback)` directly, while 28.0.4 inlines the
+RevenueCat SDK and dispatches through an obfuscated single-parameter wrapper behind the
+same callback construction shape (a lambda `<init>(Object, Object, int, boolean)`, a
+`const/16`, a `new-instance`, and a callback `<init>` taking the activity and its SKU
+string within the twelve instructions before the dispatch).
 
 One `move-result` becomes a same-width `const/4 <original-register>, 1`. The existing
 code clears the paid-theme flag and takes the free-theme branch. This preserves
@@ -1065,10 +1103,18 @@ the complete download/apply flow works.
 
 ## Peafowl verification
 
-Run `verifyPeafowl` and `verifyPeafowlSignature` (each extracts the base `classes.dex`
-from the 27.5.2 XAPK). `verifyPeafowlSignature` proves a unique `onCreate` verifier match,
-one equal-width `throw`->`return-void` replacement, that no `throw` survives in the method,
-and rejection of empty/ambiguous/changed/already-patched input. The
+Run `verifyPeafowl`, `verifyPeafowlSignature` and `verifyPeafowlPremium` (each extracts
+the base `classes.dex` from the 28.0.4 XAPK) plus the retained
+`verifyPeafowl2752`/`verifyPeafowlSignature2752` regression tasks on the 27.5.2 XAPK.
+`verifyPeafowlPremium` proves the unique writer/gate/owned-sku matches, the 56
+width-preserving sweeps, that no target `SGET_BOOLEAN` remains, that `pg4.g` is untouched,
+the writer prefix and the owned-sku forced return register, and rejection of
+empty/ambiguous/already-forced input, then writes and re-reads the patched DEX.
+`verifyPeafowlSignature` proves a unique `onCreate`
+verifier match, the two loop branches replaced with `nop`s at unchanged code size with no
+`return` added (28.0.4) or the one `throw`->`return-void` replacement (27.5.2), and
+rejection of empty/ambiguous/changed/already-patched
+input. The
 verification programs under `patches/src/test/java` check a real input DEX for a unique match, reject
 unrelated/ambiguous/changed/already-patched input, verifies one equal-width
 replacement, and writes/reloads a patched DEX. The regression check interprets the

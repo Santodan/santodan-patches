@@ -1018,7 +1018,7 @@
     },
     {
       "name": "Peafowl - Bypass Signature Verification (Experimental)",
-      "description": "Allow a resigned Peafowl build to launch by neutralizing its own signing-certificate check. Required because GMS_27.5.2 verifies its signature at startup. Experimental.",
+      "description": "Allow a resigned Peafowl build to launch by neutralizing its own signing-certificate check. Required because GMS_28.0.4 verifies its signature at startup. Experimental.",
       "default": false,
       "dependencies": [],
       "compatiblePackages": [
@@ -1032,7 +1032,41 @@
           "signatures": null,
           "targets": [
             {
+              "version": "GMS_28.0.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
               "version": "GMS_27.5.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Peafowl - Premium Unlocked (RevenueCat)",
+      "description": "Force Peafowl's RevenueCat premium state: every premium gate read returns true, the entitlement writer and the owned-theme sku check are short-circuited. GMS_28.0.4.",
+      "default": false,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "h7.hamzio.emuithemeotg",
+          "name": "Peafowl Theme Maker for EMUI",
+          "description": null,
+          "apkFileType": "XAPK",
+          "formFactor": "MOBILE",
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": "GMS_28.0.4",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1058,6 +1092,13 @@
           "appIconColor": null,
           "signatures": null,
           "targets": [
+            {
+              "version": "GMS_28.0.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
             {
               "version": "GMS_27.5.2",
               "versionCodes": null,

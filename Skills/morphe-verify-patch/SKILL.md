@@ -45,6 +45,9 @@ after a fix.
   2.2.52: `verifyCarScanner252`, `verifyCarScanner252Bundle`; 2.2.42:
   `verifyCarScanner242`, `verifyCarScanner242Bundle`. `verifyCarScanner221Bundle` needs
   `Car_Scanner-2.2.21.apk`, which is not in the workspace.
+- Peafowl GMS_28.0.4: `verifyPeafowl`, `verifyPeafowlSignature`, `verifyPeafowlPremium`
+  (XAPK extraction, DEX-level checks); retained GMS_27.5.2 regression:
+  `verifyPeafowl2752`, `verifyPeafowlSignature2752`.
 - Fylo 3.3: `verifyFylo`, `verifyFyloBundle`, `verifyFyloApk`. TFD: `verifyFirstDescendant*`.
 - Release: `verifyAndroidBundle`. `verifyMorpheDesktopImport` uses the newest
   `E:\Morphe\morphe-desktop-*-all.jar` (logged as `Morphe Desktop JAR: ...`);

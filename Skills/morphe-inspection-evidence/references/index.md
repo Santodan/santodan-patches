@@ -38,6 +38,7 @@ are discovery hints. Recheck `E:\Morphe\OriginalApps` before choosing a target.
 | `reddit-2026.47.0` | Reddit 2026.47.0 (2647001) base APK and DEX from `OriginalApps`, used by `verifyRedditContentFilter` for content filters and home flairs (current target). |
 | `reddit-2026.45.0`, `reddit-2026.46.0` | Previous Reddit 2026.45.0 target DEX and the `E:\Morphe\morphe-patches-santodan` port/PR evidence. |
 | `reddit-startup` | Reddit startup investigation and APK snapshots. Review helpers before running; no publishing or device actions implied. |
+| **`.inspect-peafowl-28.0.4`** | Peafowl GMS_28.0.4 (current original, `.xapk`) base APK, `classes.dex` and `config.en`/`config.mdpi` splits; target of `verifyPeafowl` and `verifyPeafowlSignature`. |
 | `.inspect-classes` | Compiled one-off DEX helpers + `dexlib.jar`; Reddit startup scripts use this path. |
 | `.inspect-source` | Sources for those helpers. Some have hardcoded needles; prefer `morphe-inspect-app/scripts/DexQuery.java`. |
 | `.inspect-temp` | Miscellaneous notes, helper sources, screenshots, JADX. |

@@ -14,7 +14,7 @@ https://github.com/Santodan/santodan-patches
 ## Patches
 
 <!-- PATCHES_START -->
-> **[v0.24.0](https://github.com/Santodan/santodan-patches/releases/tag/v0.24.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;55 patches total
+> **[v0.24.0](https://github.com/Santodan/santodan-patches/releases/tag/v0.24.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;57 patches total
 <details>
 <summary>📦 Car Scanner ELM OBD2&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -206,17 +206,18 @@ Metadata selection and the independent Continue Watching/library artwork switche
 </details>
 
 <details>
-<summary>📦 Peafowl Theme Maker for EMUI&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<summary>📦 Peafowl Theme Maker for EMUI&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
 <br>
 
 **🎯 Supported versions:**
 
-| GMS_27.5.2 |
-| :---: |
+| GMS_28.0.4 | GMS_27.5.2 |
+| :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Peafowl - Bypass Signature Verification (Experimental)](#peafowl-bypass-signature-verification-experimental) | Allow a resigned Peafowl build to launch by neutralizing its own signing-certificate check. Required because GMS_27.5.2 verifies its signature at startup. Experimental. |  |
+| [Peafowl - Bypass Signature Verification (Experimental)](#peafowl-bypass-signature-verification-experimental) | Allow a resigned Peafowl build to launch by neutralizing its own signing-certificate check. Required because GMS_28.0.4 verifies its signature at startup. Experimental. |  |
+| [Peafowl - Premium Unlocked (RevenueCat)](#peafowl-premium-unlocked-revenuecat) | Force Peafowl's RevenueCat premium state: every premium gate read returns true, the entitlement writer and the owned-theme sku check are short-circuited. GMS_28.0.4. |  |
 | [Peafowl - Unlock Theme Ownership (Experimental)](#peafowl-unlock-theme-ownership-experimental) | Use Peafowl's local free-theme path without the billing preflight. Experimental; server downloads are not guaranteed. |  |
 
 </details>
@@ -355,7 +356,7 @@ The generated bundle is written to `patches/build/libs/patches-<version>.mpp`. `
 | MEO (Android TV) | `com.alticelabs.meo.androidtv` | `5.7.0` | Side-by-side installation; Spoof supported device |
 | NuvioTV | `com.nuvio.tv` | `1.1.0-beta.8` | Android TV launcher channels; Finale dates in library and collections; Keep airing series in Upcoming; Merge tracking progress; Preload streams for next episode; Preload streams in Continue Watching; Preload streams on detail page; Remaining episodes in Continue Watching; Upcoming movie dates in library and collections; Side-by-side installation |
 | Reddit | `com.reddit.frontpage` | `2026.47.0`, `2026.37.0` | Content filters (Experimental) and Show flairs in home feed (Experimental) on 2026.47.0; Start as guest on 2026.37.0 |
-| Peafowl Theme Maker for EMUI | `h7.hamzio.emuithemeotg` | `GMS_27.5.1` | Unlock Theme Ownership (Experimental) |
+| Peafowl Theme Maker for EMUI | `h7.hamzio.emuithemeotg` | `GMS_28.0.4`, `GMS_27.5.2`, `GMS_27.5.1` | Unlock Theme Ownership (Experimental) and Bypass Signature Verification (Experimental) on GMS_28.0.4 and GMS_27.5.2 |
 | Pillo | `xyz.rtrvr.pillo` | `0.6.31`, `0.6.30`, `0.6.27`, `0.6.20`, `0.6.19` | Hybrid Lock-Screen Notifications |
 | Pillo | `xyz.rtrvr.pillo` | `0.6.31`, `0.6.30`, `0.6.27`, `0.6.20` | Import weight history from JSON; Local backup and restore; Weight change summaries; Weight in Progress |
 | Pillo | `xyz.rtrvr.pillo` | `0.6.31`, `0.6.30`, `0.6.27` | Export weight history to JSON; Premium and ad-free |

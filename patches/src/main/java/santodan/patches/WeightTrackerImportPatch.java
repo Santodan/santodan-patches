@@ -3,11 +3,14 @@ package santodan.patches;
 import app.morphe.patcher.patch.*;
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod;
 import com.android.tools.smali.dexlib2.Opcode;
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21c;
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction35c;
 import com.android.tools.smali.dexlib2.iface.*;
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction;
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction;
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction;
 import com.android.tools.smali.dexlib2.immutable.reference.ImmutableMethodReference;
+import com.android.tools.smali.dexlib2.immutable.reference.ImmutableStringReference;
 import java.io.InputStream;
 import java.util.*;
 import kotlin.Unit;
@@ -126,6 +129,20 @@ public final class WeightTrackerImportPatch {
         requireMethod(weight, false, "setDate", "V", "Ljava/lang/Long;");
         requireMethod(weight, false, "setWeight", "V", "Ljava/lang/Float;");
         requireMethod(weight, false, "setNote", "V", "Ljava/lang/String;");
+    }
+
+    /** Replaces the empty constant returned by the runtime's {@code resolved()} with the resolved names. */
+    static void setNames(Iterable<MutableMethod> methods, String names) {
+        MutableMethod target = null;
+        for (MutableMethod m : methods) if (m.getName().equals("resolved")) {
+            if (target != null) throw new IllegalStateException("Ambiguous resolved() in the bundled extension");
+            target = m;
+        }
+        List<Instruction> body = target == null ? List.of() : instructions(target);
+        if (body.size() != 2 || body.get(0).getOpcode() != Opcode.CONST_STRING)
+            throw new IllegalStateException("Unexpected resolved() in the bundled extension");
+        target.getImplementation().replaceInstruction(0, new BuilderInstruction21c(Opcode.CONST_STRING,
+            ((OneRegisterInstruction) body.get(0)).getRegisterA(), new ImmutableStringReference(names)));
     }
 
     // ---- injection ----

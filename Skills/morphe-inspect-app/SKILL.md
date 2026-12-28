@@ -20,9 +20,8 @@ checkout, not proof of release DEX), Monet 1.1.10 (evidence
 (`Pillo-Pill-Reminder-Alarm_0.6.31.xapk`; evidence `.inspect-pillo-631`),
 Car Scanner 2.2.64 (arm64 only; evidence in
 `.inspect-carscanner-2.2.64`, porting recipe in `docs/CarScanner264.md`), TFD Companion 1.1.6 (`.apks`), Fylo 3.3 (`.xapk`), MEO 5.7.0.
-Reddit: the latest original is 2026.47.0. Content filters and home flairs target it
-(fixtures in `reddit-2026.47.0`); Start as guest still targets 2026.37.0. Ask before
-porting guest. Preserve older support without extending it.
+Reddit: the latest original is 2026.52.0, targeted by all the Reddit patches (fixtures in
+`reddit-2026.52.0`); Start as guest also retains 2026.37.0. Preserve older support without extending it.
 
 ## Evidence
 

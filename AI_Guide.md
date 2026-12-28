@@ -385,11 +385,8 @@ Paths below are relative to `E:\Morphe\santodan-patches` unless stated otherwise
 | `../backups/workspaces/` | Historical backup/staging workspaces; use the main repository for active work |
 | `../Apps/` | Patched app outputs; do not use as original patch inputs |
 
-As of 2026-11-23 the latest local originals are NuvioTV `1.1.1`, Monet `1.1.10`,
-Pillo `0.6.31`, Car Scanner `2.2.42`, TFD Companion `1.1.6`, Fylo `2.6` and Reddit
-`2026.47.0` (2026.45.0 is also present). Reddit content filters and home flairs target `2026.47.0`; Start as
-guest still targets `2026.37.0`. The separate upstream-style 2026.45.0 filter work
-lives in `E:\Morphe\morphe-patches-santodan`. These are discovery hints, not
+As of 2026-12-26 the latest local originals include Monet `1.1.10`, Pillo `0.6.31`, Simple Weight
+Tracker `4.3.1`, Reddit `2026.52.0` and TFD Companion `1.1.6`. These are discovery hints, not
 a permanent version allowlist.
 Rescan inputs for each task. Apps without existing patches need their own inspection.
 
@@ -924,49 +921,63 @@ ExoPlayer's missing playing period before seeking. Next-episode preload cooldown
 survive pause/buffering for the same target. See `docs/NuvioBeta9.md` for the
 reviewed DEX contract and focused scheduler/guard verification tasks.
 
-## Reddit 2026.47.0 (filters and flairs) / 2026.37.0 (guest)
+## Reddit 2026.52.0
 
 [Reddit - Show hidden profile activity (Experimental)](docs/RedditHiddenActivity.md) targets
-**2026.52.0**, is switched under **Morphe > Feed** and is verified by `verifyRedditHiddenActivity`.
-
-Three patches target package `com.reddit.frontpage`:
+**2026.52.0** and is verified by `verifyRedditHiddenActivity`. The three patches below also target
+package `com.reddit.frontpage`:
 
 1. **Reddit - Content filters (Experimental)** adds keyword and per-community flair
    filtering under **Morphe > Filters**. It installs the home-flair support patch as a
    dependency because reliable flair filtering requires native flair data in the feed.
-   Targets **2026.47.0 / 2647001** only (2026.45.0 support was replaced, not kept).
+   Targets **2026.52.0** only (2026.47.0 support was replaced, not kept).
 2. **Reddit - Show flairs in home feed (Experimental)** restores native post-flair
    badges below titles, including cached and joined-community posts. Its display option
-   is under **Morphe > Layout** and the patch can be enabled independently.
-   Targets **2026.47.0** only.
+   is under **Morphe > Feed** (Layout before Morphe Patches 2.6.0) and the patch can be enabled independently.
+   Targets **2026.52.0** only.
 3. **Reddit - Start as guest** invokes Reddit's native logged-out browsing action in
    place of the forced startup login screen. Login remains available from the account
    menu. This behavior is also available upstream through Morphe Patches PR #3109.
-   It still targets **2026.37.0** and has its own `VERSION` constant.
+   Targets **2026.52.0** and retains **2026.37.0**, with its own version constants. The runtime
+   picks the name set by whether the `InternalSessionEvent` constructor has the extra
+   `seamlessTransition` boolean. 2026.52.0 path: `zbc.a.w(tre0.u0, false)` -> `cpw.b5()` ->
+   `session.i.D(event)`. It needs no official patch.
 
 The Reddit matchers are deliberately version-bound and fail closed when the expected
 bytecode layout is missing or ambiguous. `verifyRedditContentFilter` runs against the
-2026.47.0 DEX in `Skills/inspection-evidence/reddit-2026.47.0` (base APK SHA-256
-`3f48864f…a8bae`, from `OriginalApps/com.reddit.frontpage_2026.47.0.apkm`);
-`verifyRedditGuestMode` still uses the 2026.37.0 `.inspect-reddit` fixtures. Those
+2026.52.0 DEX in `Skills/inspection-evidence/reddit-2026.52.0` (from
+`OriginalApps/com.reddit.frontpage_2026.52.0.apkm`), as does `verifyRedditGuestMode`;
+`verifyRedditGuestMode37` uses the 2026.37.0 `.inspect-reddit` fixtures.
+**Reddit - Start as guest (Experimental, any version)** has no version pin: it finds the session
+lookup in `SessionChangeActivity` and writes the seven names into the runtime's `resolved()`;
+`verifyRedditGuestAnyVersion` checks it on 2026.52.0, 47.0, 46.0, 45.0 and 37.0. Those
 proprietary inputs are not stored in this repository.
+The [unpinned filter and flair patches](docs/RedditAnyVersion.md) use the same originals
+in `verifyRedditAnyVersion`.
 
 Each port is a name remap of the same hooks; almost every obfuscated name changes
 between Reddit releases. The extension reaches Reddit models by reflection, so every
 obfuscated class, field and method it names is checked by `verifyRedditContentFilter`;
 update the patch constants, the extension strings and the verifier contracts together.
-In 2026.47.0: `PostPreviewFeedElement` (`kk50`) keeps flairs at `q`, content at `G`
-(`H` is derived from other children) and children at `k`–`z`; `ClassicPostElement`
-(`y39`) keeps title at `q` and flairs at `t`; the posts-by-ID source constructor has
-10 parameters; the by-ID fetches are `g.d(ArrayList, …)` and `h.b(ArrayList, 5×Z, …)`;
-the repository provider is `G()`; `SubredditFeedScreen` exposes the name via `r5()`.
+In 2026.52.0: `PostPreviewFeedElement` (`nv50`) keeps its header, flairs and body in a layout at
+`l`: a card (`zy50`, flairs at `b`) or a classic post (`az50`, wrapping `a89`). Both are
+immutable, so the runtime builds a new card layout, or sets the classic post's flairs, and then
+rebuilds the content list `z` from `k`, `layout.b()` and `m`-`s`. `ClassicPostElement` (`a89`)
+keeps title at `q` and flairs at `t`; the posts-by-ID source constructors have 9 (`g`) and 16
+(`h`) parameters, the repository 19; `SubredditFeedScreen` exposes the name via `I5()`.
 The flair chip/row hooks and the feed post cell derive registers from the bytecode.
 Classic-post hiding hooks `l49.d/e/f`; the nested `l49.a` is covered by `d`.
 
-Both patches require Morphe's Reddit settings extension from the official bundle. The
-official Morphe 2.3.0 bundle lists Reddit only up to 2026.40.0, so a CLI check must force
-compatibility (`-f`) when adding an official patch such as Hide ads; Desktop users must
-allow non-recommended versions. These patches still check the exact version themselves.
+The filter and flair patches require Morphe's Reddit settings extension from the official bundle.
+Morphe 2.9.0-dev.1 lists Reddit only up to 2026.40.0, so a CLI check must force compatibility
+(`-f`) and enable any official Reddit patch; Desktop users must allow non-recommended versions.
+These patches still check the exact version themselves. Checked combinations on 2026.52.0:
+2.9.0-dev.1 (Feed category) and 2.5.0-dev.4 (Layout category). 2.9.0-dev.1 logs
+`Invalid register: v25` on 2026.52.0; that comes from the official bundle, not from these patches.
+
+Keyword rules must also run in `filterFeedElements`: home-feed elements have no `Link` model,
+so the body is only known after hydration. Title-only copies (`PostInfo.complete == false`) do
+not count as hydrated and must not overwrite a cached body.
 
 Post-detail hydration coalesces requests arriving within 25 ms into batches of up to
 50 IDs. Both the native query and public by-ID fallback request multiple posts together.

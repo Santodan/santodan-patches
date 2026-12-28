@@ -3,7 +3,7 @@
 Paths are relative to `E:\Morphe\Skills\inspection-evidence`. Historical reports may
 quote old workspace paths; use this directory for filesystem access. Version labels
 are discovery hints. Recheck `E:\Morphe\OriginalApps` before choosing a target.
-**Bold** marks the folder for the latest local original as of 2026-11-23.
+**Bold** marks the folder for the latest local original as of 2026-12-27.
 
 | Folder | Purpose |
 | --- | --- |
@@ -34,8 +34,9 @@ are discovery hints. Recheck `E:\Morphe\OriginalApps` before choosing a target.
 | `.inspect-first-descendant-runtime` | Runtime reports, logs, screenshots, installed APK evidence. |
 | **`.inspect-fylo-3.3`** | Fylo 3.3 (current original, `.xapk`) base/split APKs, DEX, billing evidence and contract notes. |
 | `.inspect-fylo-2.9` | Fylo 2.9 original DEX, billing evidence, exact/experimental APK audits (retained). |
-| `.inspect-reddit` | Reddit 2026.37.0 DEX fixtures used by `verifyRedditGuestMode` (guest patch target). |
-| `reddit-2026.47.0` | Reddit 2026.47.0 (2647001) base APK and DEX from `OriginalApps`, used by `verifyRedditContentFilter` for content filters and home flairs (current target). |
+| `.inspect-reddit` | Reddit 2026.37.0 DEX fixtures used by `verifyRedditGuestMode37` (retained guest target). |
+| **`reddit-2026.52.0`** | Reddit 2026.52.0 (current original) DEX, used by `verifyRedditContentFilter` and `verifyRedditGuestMode`. |
+| `reddit-2026.47.0` | Reddit 2026.47.0 (2647001) base APK and DEX from `OriginalApps`, previous content filter and home flair target. |
 | `reddit-2026.45.0`, `reddit-2026.46.0` | Previous Reddit 2026.45.0 target DEX and the `E:\Morphe\morphe-patches-santodan` port/PR evidence. |
 | `reddit-startup` | Reddit startup investigation and APK snapshots. Review helpers before running; no publishing or device actions implied. |
 | **`.inspect-peafowl-28.0.4`** | Peafowl GMS_28.0.4 (current original, `.xapk`) base APK, `classes.dex` and `config.en`/`config.mdpi` splits; target of `verifyPeafowl` and `verifyPeafowlSignature`. |

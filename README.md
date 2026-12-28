@@ -14,7 +14,7 @@ https://github.com/Santodan/santodan-patches
 ## Patches
 
 <!-- PATCHES_START -->
-> **[v0.24.0](https://github.com/Santodan/santodan-patches/releases/tag/v0.24.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;57 patches total
+> **[v0.24.0](https://github.com/Santodan/santodan-patches/releases/tag/v0.24.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;60 patches total
 <details>
 <summary>📦 Car Scanner ELM OBD2&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -268,20 +268,24 @@ The premium patch also prevents subscription refreshes from resetting the notifi
 </details>
 
 <details>
-<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
+<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;8 patches</summary>
 <br>
 
 **🎯 Supported versions:**
 
-| 2026.47.0 |
+| 2026.52.0 |
 | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Reddit - Content filters (Experimental)](#reddit-content-filters-experimental) | Adds keyword and per-community flair filters under Morphe > Filters. Home-feed flair filtering requires Show flairs in home feed, which is installed automatically. |  |
-| [Reddit - Show flairs in home feed (Experimental)](#reddit-show-flairs-in-home-feed-experimental) | Shows native post flair badges below titles in the home feed, including cached and joined-community posts. Controlled by Morphe > Layout. |  |
+| [Reddit - Content filters (Experimental, any version)](#reddit-content-filters-experimental-any-version) | Adds keyword and per-community flair filters under Morphe > Filters on any Reddit release whose code is recognized; otherwise it stops without changes. Use instead of the version-specific patch, not together with it. Home-feed flair filtering requires Show flairs in home feed, which is installed automatically. |  |
+| [Reddit - Show comments from users who blocked you](#reddit-show-comments-from-users-who-blocked-you) | Experimental. When a comment looks deleted, it is looked up again as a logged-out visitor. If it is still there, its author and text are shown with a "Blocked you" label, either right away or after tapping a button (a setting). You still cannot reply to that user. Loads them from reddit.com without your login, using the public embed page or a hidden browser. Controlled by Morphe > Feed (Layout before Morphe Patches 2.6.0). |  |
+| [Reddit - Show flairs in home feed (Experimental)](#reddit-show-flairs-in-home-feed-experimental) | Shows native post flair badges below titles in the home feed, including cached and joined-community posts. Controlled by Morphe > Feed (Layout before Morphe Patches 2.6.0). |  |
+| [Reddit - Show flairs in home feed (Experimental, any version)](#reddit-show-flairs-in-home-feed-experimental-any-version) | Shows native post flair badges below titles in the home feed on any Reddit release whose code is recognized; otherwise it stops without changes. Use instead of the version-specific patch, not together with it. Controlled by Morphe > Feed (Layout before Morphe Patches 2.6.0). |  |
 | [Reddit - Show hidden profile activity (Experimental)](#reddit-show-hidden-profile-activity-experimental) | Shows the posts and comments of users who hid them, inside the profile's own Posts and Comments tabs, using Reddit's search with your account. Removed and some mature content may be missing. Controlled by Morphe > Feed (Layout before Morphe Patches 2.6.0). |  |
 | [Reddit - Start as guest](#reddit-start-as-guest) | Skips the forced startup login screen using Reddit's native browse-logged-out action. Login remains available from the account menu. Already included upstream in Morphe Patches PR #3109: https://github.com/MorpheApp/morphe-patches/pull/3109 |  |
+| [Reddit - Start as guest (Experimental, any version)](#reddit-start-as-guest-experimental-any-version) | Skips the forced startup login screen using Reddit's native browse-logged-out action. Login remains available from the account menu. Works out Reddit's session names from the APK, so it is not tied to a version. Stops without changing the app if they cannot be identified. Use it only when the regular patch does not list your version, never together with it. Already included upstream in Morphe Patches PR #3109: https://github.com/MorpheApp/morphe-patches/pull/3109 |  |
 
 </details>
 

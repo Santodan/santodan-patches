@@ -937,8 +937,8 @@ tasks {
         dependsOn("testClasses")
         classpath = sourceSets["test"].runtimeClasspath
         mainClass.set("santodan.patches.VerifyRedditContentFilter")
-        // Content filters and home flairs target 2026.47.0; guest mode keeps the 2026.37.0 fixtures.
-        args(fileTree("../../Skills/inspection-evidence/reddit-2026.47.0") { include("classes*.dex") }.files.sorted().map { it.absolutePath })
+        // Content filters and home flairs target 2026.52.0; guest mode also keeps 2026.37.0.
+        args(fileTree("../../Skills/inspection-evidence/reddit-2026.52.0") { include("classes*.dex") }.files.sorted().map { it.absolutePath })
     }
 
     register<JavaExec>("verifyRedditHiddenActivity") {
@@ -959,7 +959,40 @@ tasks {
         dependsOn("testClasses")
         classpath = sourceSets["test"].runtimeClasspath
         mainClass.set("santodan.patches.VerifyRedditGuestMode")
+        args("2026.52.0")
+        args(fileTree("../../Skills/inspection-evidence/reddit-2026.52.0") { include("classes*.dex") }.files.sorted().map { it.absolutePath })
+    }
+
+    register<JavaExec>("verifyRedditGuestMode37") {
+        dependsOn("testClasses")
+        classpath = sourceSets["test"].runtimeClasspath
+        mainClass.set("santodan.patches.VerifyRedditGuestMode")
+        args("2026.37.0")
         args(fileTree("../../Skills/inspection-evidence/.inspect-reddit") { include("classes*.dex") }.files.sorted().map { it.absolutePath })
+    }
+
+    register<JavaExec>("verifyRedditGuestAnyVersion") {
+        dependsOn("testClasses")
+        classpath = sourceSets["test"].runtimeClasspath
+        mainClass.set("santodan.patches.VerifyAnyVersionNames")
+        maxHeapSize = "6g"
+        args("guest")
+        args(listOf("2026.52.0" to "reddit-2026.52.0", "2026.47.0" to "reddit-2026.47.0", "2026.46.0" to "reddit-2026.46.0",
+            "2026.45.0" to "reddit-2026.45.0", "2026.37.0" to ".inspect-reddit")
+            .map { (version, folder) -> "$version=" + file("../../Skills/inspection-evidence/$folder").absolutePath })
+    }
+
+    register<JavaExec>("verifyRedditAnyVersion") {
+        dependsOn("testClasses", ":extensions:reddit-filter:compileReleaseJavaWithJavac")
+        classpath = sourceSets["test"].runtimeClasspath + files(androidTestJar,
+            project(":extensions:reddit-filter").layout.buildDirectory.dir(
+                "intermediates/javac/release/compileReleaseJavaWithJavac/classes"))
+        mainClass.set("santodan.patches.VerifyRedditAnyVersion")
+        maxHeapSize = "8g"
+        val evidence = "../../Skills/inspection-evidence"
+        args(rootDir.absolutePath)
+        args(listOf("2026.52.0", "2026.47.0", "2026.46.0", "2026.45.0").map { "$it=" + file("$evidence/reddit-$it").absolutePath })
+        args("2026.37.0=" + file("$evidence/.inspect-reddit").absolutePath)
     }
 
     register<JavaExec>("verifyRedditPostBatch") {
